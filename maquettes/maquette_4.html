@@ -1,0 +1,2831 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pr. Slim Jarboui — Portail Clinique · Chirurgie Digestive & Viscérale (Tunis)</title>
+  <meta name="description" content="Portail clinique modulaire du Professeur Slim Jarboui, chirurgien digestif et viscéral au Centre Urbain Nord, Tunis. Interventions, publications scientifiques et prise de rendez-vous.">
+
+  <!-- Google Fonts : Libre Baskerville (titres FR/EN), Plus Jakarta Sans (corps FR/EN), Cairo (Arabe) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================================
+       VARIABLES DE DESIGN & ACCESSIBILITÉ
+    ========================================================================= */
+    :root {
+      --navy: #0B1F3A;
+      --navy-deep: #071529;
+      --navy-light: #153159;
+      --teal: #1A626B;
+      --teal-dark: #134B52;
+      --teal-soft: #EAF4F5;
+      --gold: #B88A44;
+      --gold-light: #DFC08A;
+      --gold-soft: #FAF5EC;
+      --bg: #F5F7FA;
+      --surface: #FFFFFF;
+      --ink: #1E293B;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --sidebar-w: 260px;
+      --font-scale: 1;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 8px rgba(11, 31, 58, 0.04);
+      --shadow-md: 0 12px 28px -8px rgba(11, 31, 58, 0.09);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Adaptation typographique automatique pour l'Arabe (RTL) */
+    html[lang="ar"] body,
+    html[lang="ar"] h1,
+    html[lang="ar"] h2,
+    html[lang="ar"] h3,
+    html[lang="ar"] .font-serif {
+      font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    .font-serif {
+      font-family: 'Libre Baskerville', Georgia, serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+
+    /* Focus clavier accessible */
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    /* =========================================================================
+       LAYOUT PRINCIPAL AVEC PROPRIÉTÉS CSS LOGIQUES (LTR & RTL)
+    ========================================================================= */
+    .sidebar-rail {
+      position: fixed;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      background: var(--navy);
+      color: #E2E8F0;
+      border-inline-end: 1px solid rgba(184, 138, 68, 0.28);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 50;
+      transition: transform 0.28s ease;
+    }
+
+    .main-shell {
+      padding-inline-start: var(--sidebar-w);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mobile-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 31, 58, 0.58);
+      backdrop-filter: blur(2px);
+      z-index: 40;
+      display: none;
+    }
+    .mobile-overlay.open { display: block; }
+
+    /* Responsive : tiroir latéral sur mobile/tablette (< 1024px) */
+    @media (max-width: 1023px) {
+      .sidebar-rail {
+        transform: translateX(-100%);
+      }
+      html[dir="rtl"] .sidebar-rail {
+        transform: translateX(100%);
+      }
+      .sidebar-rail.open {
+        transform: translateX(0);
+      }
+      .main-shell {
+        padding-inline-start: 0;
+      }
+    }
+
+    /* =========================================================================
+       RAIL LATÉRAL : MARQUE, NAVIGATION SCROLLSPY & ACCÈS RAPIDE
+    ========================================================================= */
+    .brand-block {
+      padding: 20px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--navy-deep);
+      border: 1px solid rgba(184, 138, 68, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    .close-rail-btn {
+      display: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      color: #CBD5E1;
+      align-items: center;
+      justify-content: center;
+    }
+    .close-rail-btn:hover { background: rgba(255, 255, 255, 0.1); color: #FFF; }
+    @media (max-width: 1023px) { .close-rail-btn { display: inline-flex; } }
+
+    .rail-nav {
+      flex: 1;
+      padding: 18px 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .rail-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #94A3B8;
+      padding: 0 12px 8px;
+    }
+
+    .nav-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #CBD5E1;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #FFFFFF;
+    }
+    .nav-item.active {
+      background: rgba(255, 255, 255, 0.11);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      top: 7px;
+      bottom: 7px;
+      width: 3px;
+      background: var(--gold);
+      border-radius: 3px;
+    }
+    .nav-item svg {
+      width: 17px;
+      height: 17px;
+      color: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    .rail-footer {
+      padding: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(7, 21, 41, 0.65);
+    }
+
+    .rail-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rail-card-title { font-size: 0.78rem; font-weight: 600; color: #FFF; }
+    .rail-card-sub { font-size: 0.72rem; color: #94A3B8; }
+
+    /* =========================================================================
+       BARRE D'UTILITAIRES SUPÉRIEURE (LANGUE, A-/A+, LOI 2004-63)
+    ========================================================================= */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-bar-start {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .menu-toggle-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      align-items: center;
+      justify-content: center;
+    }
+    @media (max-width: 1023px) { .menu-toggle-btn { display: inline-flex; } }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .breadcrumb strong { color: var(--navy); font-weight: 700; }
+
+    .top-bar-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Sélecteur de langue FR / EN / عربي */
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 4px 3px 8px;
+    }
+    html[dir="rtl"] .lang-switcher {
+      padding: 3px 8px 3px 4px;
+    }
+    .lang-globe {
+      width: 15px;
+      height: 15px;
+      color: var(--teal);
+      flex-shrink: 0;
+    }
+    .lang-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      transition: all 0.2s ease;
+    }
+    .lang-btn:hover { color: var(--navy); }
+    .lang-btn.active {
+      background: var(--navy);
+      color: var(--gold-light);
+      box-shadow: 0 2px 6px rgba(11, 31, 58, 0.18);
+    }
+
+    /* Contrôle accessibilité A- / A+ */
+    .a11y-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+    }
+    .a11y-btn {
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .a11y-btn:hover { background: var(--surface); }
+    .a11y-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding: 0 4px;
+      user-select: none;
+    }
+
+    /* Badge Loi 2004-63 */
+    .law-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--teal-soft);
+      border: 1px solid rgba(26, 98, 107, 0.2);
+      color: var(--teal);
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+    @media (max-width: 767px) { .law-badge { display: none; } }
+
+    /* =========================================================================
+       CONTENEUR & COMPOSANTS BENTO
+    ========================================================================= */
+    .content-wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+    @media (max-width: 640px) {
+      .content-wrap { padding: 20px 16px 36px; gap: 36px; }
+      .top-bar { padding: 10px 14px; }
+    }
+
+    .section-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+    .section-title {
+      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .bento-card:hover { box-shadow: var(--shadow-md); }
+
+    /* Boutons standards */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 11px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--navy-light); }
+    .btn-teal {
+      background: var(--teal);
+      color: #FFFFFF;
+    }
+    .btn-teal:hover { background: var(--teal-dark); }
+    .btn-soft {
+      background: var(--bg);
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+    .btn-soft:hover { background: #E9EEF5; }
+
+    /* =========================================================================
+       SECTION 1 : HERO BENTO ASYMÉTRIQUE
+    ========================================================================= */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 20px;
+    }
+    @media (max-width: 1023px) { .hero-grid { grid-template-columns: 1fr; } }
+
+    .hero-main {
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      inset-inline-end: 0;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle at top right, var(--gold-soft), transparent 72%);
+      pointer-events: none;
+    }
+    html[dir="rtl"] .hero-main::after {
+      background: radial-gradient(circle at top left, var(--gold-soft), transparent 72%);
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(184, 138, 68, 0.35);
+      color: var(--navy);
+      font-size: 0.76rem;
+      font-weight: 600;
+      width: fit-content;
+    }
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      margin: 14px 0 12px;
+    }
+    .hero-title em {
+      color: var(--teal);
+      font-style: italic;
+      font-weight: 400;
+    }
+    html[lang="ar"] .hero-title em { font-style: normal; font-weight: 700; }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-side {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .slots-card {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .slots-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quick-slot-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-align: start;
+      transition: all 0.2s ease;
+    }
+    .quick-slot-btn:hover {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+    }
+    .slot-time-badge {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--teal);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .kpi-dark-card {
+      background: var(--navy);
+      color: #FFFFFF;
+      border: 1px solid rgba(184, 138, 68, 0.3);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .kpi-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .kpi-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      display: block;
+    }
+    .kpi-lbl {
+      font-size: 0.72rem;
+      color: #CBD5E1;
+      line-height: 1.3;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* =========================================================================
+       SECTION 2 : EXPLORATEUR D'INTERVENTIONS MAÎTRE-DÉTAIL & SCHÉMA SVG
+    ========================================================================= */
+    .master-detail {
+      display: grid;
+      grid-template-columns: 4fr 8fr;
+      gap: 20px;
+    }
+    @media (max-width: 960px) { .master-detail { grid-template-columns: 1fr; } }
+
+    .int-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .int-btn {
+      width: 100%;
+      text-align: start;
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      transition: all 0.2s ease;
+    }
+    .int-btn:hover { border-color: var(--teal); }
+    .int-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+      box-shadow: var(--shadow-sm);
+    }
+    .int-btn-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+      display: block;
+      margin-bottom: 3px;
+    }
+    .int-btn.active .int-btn-tag { color: var(--gold-light); }
+    .int-btn-title { font-size: 0.92rem; font-weight: 700; }
+
+    .detail-panel {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .steps-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 640px) { .steps-3 { grid-template-columns: 1fr; } }
+
+    .step-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .step-phase {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+    .step-text { font-size: 0.82rem; color: var(--ink); }
+
+    /* Lecteur pédagogique SVG animé */
+    .svg-player {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .svg-player-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .svg-stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    @media (max-width: 640px) { .svg-stage { flex-direction: column; } }
+
+    .svg-visual {
+      width: 170px;
+      height: 130px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .anim-step-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .anim-step-btn {
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--bg);
+      color: var(--muted);
+    }
+    .anim-step-btn.active {
+      background: var(--teal);
+      color: #FFFFFF;
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.45; transform: scale(0.97); }
+      50% { opacity: 1; transform: scale(1.04); }
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -24; }
+    }
+    .svg-pulse { transform-origin: center; animation: pulseSoft 2.3s ease-in-out infinite; }
+    .svg-flow { stroke-dasharray: 6 6; animation: dashFlow 1.5s linear infinite; }
+    .paused .svg-pulse, .paused .svg-flow { animation-play-state: paused; }
+
+    /* =========================================================================
+       SECTION 3 : PUBLICATIONS & CAS DE LA SEMAINE
+    ========================================================================= */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+    .filter-btn:hover { border-color: var(--navy); color: var(--navy); }
+    .filter-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .mockup-notice {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .pub-layout {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 960px) { .pub-layout { grid-template-columns: 1fr; } }
+
+    .featured-case {
+      background: var(--gold-soft);
+      border: 1px solid rgba(184, 138, 68, 0.45);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 640px) { .articles-grid { grid-template-columns: 1fr; } }
+
+    .article-card {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* =========================================================================
+       SECTION 4 : MODULE TOUT-EN-UN (RDV 3 ÉTAPES + ESTIMATEUR TND)
+    ========================================================================= */
+    .tabs-header {
+      display: flex;
+      gap: 8px;
+      padding: 12px 20px 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 11px 18px;
+      border-radius: 12px 12px 0 0;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+      border: 1px solid transparent;
+      margin-bottom: -1px;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--navy);
+      border-color: var(--border);
+      border-bottom-color: var(--surface);
+    }
+
+    .tab-panel { padding: 26px; }
+    .hidden { display: none !important; }
+
+    .rdv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 960px) { .rdv-grid { grid-template-columns: 1fr; } }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .step-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .loc-btn {
+      width: 100%;
+      text-align: start;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-bottom: 8px;
+      transition: all 0.2s;
+    }
+    .loc-btn.active {
+      border: 2px solid var(--teal);
+      background: var(--teal-soft);
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      text-align: center;
+    }
+    .cal-day {
+      padding: 6px 0;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+    }
+    .cal-day.active { background: var(--navy); color: #FFF; border-color: var(--navy); }
+    .cal-day:disabled { color: #CBD5E1; border-color: transparent; cursor: not-allowed; background: transparent; }
+
+    .time-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .slot-btn {
+      padding: 8px 6px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+    }
+    .slot-btn.active {
+      background: var(--teal);
+      color: #FFFFFF;
+      border-color: var(--teal);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .field-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--ink);
+      background: var(--surface);
+    }
+    .field-input:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(26, 98, 107, 0.12);
+    }
+
+    .sms-preview {
+      background: var(--teal-soft);
+      border: 1px solid rgba(26, 98, 107, 0.22);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.76rem;
+      color: var(--ink);
+    }
+
+    /* Estimateur TND */
+    .est-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 24px;
+    }
+    @media (max-width: 900px) { .est-grid { grid-template-columns: 1fr; } }
+
+    .est-result-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .est-price-banner {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .est-price-value {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    /* =========================================================================
+       SECTION 5 : PROFIL DU PROFESSEUR & CONTACT
+    ========================================================================= */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 26px;
+    }
+    @media (max-width: 800px) { .timeline-grid { grid-template-columns: 1fr; } }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 800px) { .contact-grid { grid-template-columns: 1fr; } }
+
+    .contact-card {
+      padding: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .site-footer {
+      margin-top: auto;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 20px 24px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================================
+       MODALE DE LECTURE ACCESSIBLE
+    ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(11, 31, 58, 0.65);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-dialog {
+      background: var(--surface);
+      border-radius: 18px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 24px 48px rgba(11, 31, 58, 0.28);
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      inset-inline-end: 18px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--bg);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover { background: var(--border); }
+  </style>
+</head>
+<body>
+
+  <!-- Overlay mobile pour fermer le tiroir latéral -->
+  <div id="mobileOverlay" class="mobile-overlay" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       RAIL DE NAVIGATION LATÉRAL FIXE (260px)
+  ========================================================================= -->
+  <aside id="sidebarRail" class="sidebar-rail" aria-label="Navigation latérale">
+    <div>
+      <!-- Marque & Monogramme SVG SJ -->
+      <div class="brand-block">
+        <a href="#accueil" class="brand-link">
+          <div class="brand-emblem">
+            <svg viewBox="0 0 48 48" width="32" height="32" fill="none" aria-hidden="true">
+              <circle cx="24" cy="24" r="20" stroke="#B88A44" stroke-width="1.3" stroke-opacity="0.7"/>
+              <path d="M18.5 16.5C15.5 16.5 13.5 18 13.5 20.2C13.5 22.5 15.8 23.3 18.6 24.1C21.2 24.9 23.2 25.8 23.2 28.4C23.2 31 20.8 32.8 17.6 32.8C15.2 32.8 13.6 31.9 12.6 30.8" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M29.5 15.5V27.6C29.5 30.8 27.6 32.8 24.8 32.8C23.6 32.8 22.7 32.4 22.2 31.9" stroke="#B88A44" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="26.5" y1="15.5" x2="32.5" y2="15.5" stroke="#B88A44" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="brand-name font-serif" data-i18n="brand.name">Pr. Slim Jarboui</span>
+            <span class="brand-sub" data-i18n="brand.specialty">Chirurgie Digestive</span>
+          </div>
+        </a>
+        <button id="closeSidebarBtn" type="button" class="close-rail-btn" aria-label="Fermer le menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Menu vertical avec scrollspy -->
+      <nav class="rail-nav" aria-label="Sections du portail">
+        <span class="rail-label" data-i18n="nav.portal">Portail Clinique</span>
+        <a href="#accueil" data-section="accueil" class="nav-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span data-i18n="nav.overview">Vue d'ensemble</span>
+        </a>
+        <a href="#interventions" data-section="interventions" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg>
+          <span data-i18n="nav.interventions">Interventions & 3D</span>
+        </a>
+        <a href="#publications" data-section="publications" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span data-i18n="nav.publications">Publications & Cas</span>
+        </a>
+        <a href="#rdv" data-section="rdv" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span data-i18n="nav.booking">Prendre rendez-vous</span>
+        </a>
+        <a href="#professeur" data-section="professeur" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span data-i18n="nav.professor">Le Professeur</span>
+        </a>
+        <a href="#contact" data-section="contact" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span data-i18n="nav.contact">Lieux & Contact</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Bas du rail : Accès rapide cabinet -->
+    <div class="rail-footer">
+      <div class="rail-card">
+        <div>
+          <p class="rail-card-title" data-i18n="rail.location">Centre Urbain Nord · Tunis</p>
+          <p class="rail-card-sub" data-i18n="rail.hours">Lun – Ven · Sur rendez-vous</p>
+        </div>
+        <a href="#rdv" class="btn btn-teal" style="width:100%; padding:9px 12px; font-size:0.78rem;" data-i18n="rail.cta">Réserver un créneau</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       ZONE PRINCIPALE
+  ========================================================================= -->
+  <div class="main-shell">
+
+    <!-- Barre d'utilitaires supérieure -->
+    <header class="top-bar">
+      <div class="top-bar-start">
+        <button id="openSidebarBtn" type="button" class="menu-toggle-btn" aria-label="Ouvrir le menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+        <div class="breadcrumb">
+          <span data-i18n="topbar.portal">Portail Pr. Jarboui</span>
+          <span>/</span>
+          <strong id="activeBreadcrumb">Vue d'ensemble</strong>
+        </div>
+      </div>
+
+      <div class="top-bar-tools">
+        <!-- Sélecteur de langue FR / EN / عربي -->
+        <div class="lang-switcher" role="group" aria-label="Sélecteur de langue">
+          <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ar">عربي</button>
+        </div>
+
+        <!-- Contrôle taille de texte A- / A+ -->
+        <div class="a11y-control" role="group" aria-label="Taille du texte">
+          <button id="fontDecBtn" type="button" class="a11y-btn" title="Réduire">A-</button>
+          <span id="fontScaleLabel" class="a11y-label">100%</span>
+          <button id="fontIncBtn" type="button" class="a11y-btn" title="Agrandir">A+</button>
+        </div>
+
+        <!-- Badge Loi 2004-63 -->
+        <div class="law-badge">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span data-i18n="topbar.law">Données protégées · Loi n° 2004-63</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="content-wrap">
+
+      <!-- =====================================================================
+           SECTION 1 : HERO BENTO ASYMÉTRIQUE
+      ====================================================================== -->
+      <section id="accueil">
+        <div class="hero-grid">
+          <!-- Grande carte éditoriale -->
+          <div class="bento-card hero-main">
+            <div>
+              <span class="pill-tag">
+                <span class="pill-dot"></span>
+                <span data-i18n="hero.badge">Professeur Hospitalo-Universitaire · Tunis</span>
+              </span>
+              <h1 class="hero-title font-serif">
+                <span data-i18n="hero.title1">La précision chirurgicale,</span>
+                <em data-i18n="hero.title2">la clarté à chaque étape du parcours.</em>
+              </h1>
+              <p class="hero-desc" data-i18n="hero.desc">
+                Cabinet spécialisé en chirurgie digestive, viscérale et mini-invasive au Centre Urbain Nord. Un portail pensé pour vous informer avec rigueur et simplifier la prise de rendez-vous.
+              </p>
+            </div>
+            <div class="hero-actions">
+              <a href="#rdv" class="btn btn-primary" data-i18n="hero.ctaBook">Prendre rendez-vous</a>
+              <a href="#interventions" class="btn btn-soft" data-i18n="hero.ctaExplore">Découvrir les interventions</a>
+            </div>
+          </div>
+
+          <!-- Colonne droite : Prochains créneaux + KPIs -->
+          <div class="hero-side">
+            <div class="bento-card slots-card">
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <div>
+                  <h2 style="font-size:0.95rem; font-weight:700; color:var(--navy);" data-i18n="hero.slotsTitle">Prochains créneaux disponibles</h2>
+                  <p style="font-size:0.76rem; color:var(--muted);" data-i18n="hero.slotsSub">Cliquez pour pré-remplir l'agenda</p>
+                </div>
+                <span style="font-size:0.72rem; font-weight:700; padding:4px 10px; border-radius:999px; background:var(--teal-soft); color:var(--teal);" data-i18n="hero.online">En ligne</span>
+              </div>
+              <div id="quickSlotsList" class="slots-list">
+                <!-- Généré par JS selon la langue -->
+              </div>
+            </div>
+
+            <div class="kpi-dark-card">
+              <p style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--gold-light);" data-i18n="hero.kpiTitle">Repères cliniques</p>
+              <div class="kpi-grid">
+                <div class="kpi-box">
+                  <span class="kpi-val">3D</span>
+                  <span class="kpi-lbl" data-i18n="hero.kpi1">Schémas pédagogiques</span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-val">Cœlio</span>
+                  <span class="kpi-lbl" data-i18n="hero.kpi2">Voie mini-invasive</span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-val">Tunis</span>
+                  <span class="kpi-lbl" data-i18n="hero.kpi3">Centre Urbain Nord</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 2 : EXPLORATEUR D'INTERVENTIONS MAÎTRE-DÉTAIL & SCHÉMA SVG
+      ====================================================================== -->
+      <section id="interventions">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow" data-i18n="int.eyebrow">01 · Domaines d'expertise</p>
+            <h2 class="section-title font-serif" data-i18n="int.title">Explorateur d'interventions & schémas 3D</h2>
+          </div>
+          <p style="font-size:0.82rem; color:var(--muted); max-width:360px;" data-i18n="int.subtitle">
+            Sélectionnez une spécialité pour consulter les étapes du parcours et l'animation pédagogique associée.
+          </p>
+        </div>
+
+        <div class="master-detail">
+          <div id="interventionList" class="int-list" role="tablist"></div>
+
+          <div class="bento-card detail-panel">
+            <div>
+              <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                <span id="intBadge" style="font-size:0.74rem; font-weight:700; padding:4px 12px; border-radius:999px; background:var(--teal-soft); color:var(--teal);"></span>
+                <span id="intDuration" style="font-size:0.78rem; color:var(--muted); font-weight:600;"></span>
+              </div>
+              <h3 id="intTitle" class="font-serif" style="font-size:1.35rem; color:var(--navy); margin-bottom:8px;"></h3>
+              <p id="intDesc" style="font-size:0.9rem; color:var(--muted);"></p>
+            </div>
+
+            <div id="intStepsContainer" class="steps-3"></div>
+
+            <!-- Lecteur schéma SVG pédagogique animé -->
+            <div class="svg-player">
+              <div class="svg-player-head">
+                <span style="font-size:0.76rem; font-weight:700; text-transform:uppercase; color:var(--navy);" data-i18n="int.schemaLabel">Schéma pédagogique animé</span>
+                <button id="toggleAnimBtn" type="button" class="btn btn-primary" style="padding:6px 12px; font-size:0.76rem;"></button>
+              </div>
+              <div id="svgStage" class="svg-stage">
+                <div id="svgVisual" class="svg-visual"></div>
+                <div style="flex:1;">
+                  <div id="animStepButtons" class="anim-step-pills"></div>
+                  <p id="animCaption" style="font-size:0.88rem; font-weight:600; color:var(--navy); margin-bottom:8px;"></p>
+                  <p style="font-size:0.74rem; color:var(--muted);" data-i18n="int.schemaNote">
+                    Support pédagogique illustratif — ne remplace pas un avis chirurgical personnalisé.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 3 : HUB PUBLICATIONS & CAS DE LA SEMAINE
+      ====================================================================== -->
+      <section id="publications">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow" data-i18n="pub.eyebrow">02 · Recherche & transmission</p>
+            <h2 class="section-title font-serif" data-i18n="pub.title">Publications & Cas de la semaine</h2>
+          </div>
+          <div id="pubFilters" class="filter-bar" role="group"></div>
+        </div>
+
+        <div class="mockup-notice">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="var(--gold)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <span data-i18n="pub.notice">Exemples de maquette non attribués — contenus scientifiques à valider par le Pr. Slim Jarboui.</span>
+        </div>
+
+        <div class="pub-layout">
+          <article id="featuredCaseCard" class="featured-case"></article>
+          <div id="articlesGrid" class="articles-grid"></div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 4 : MODULE TOUT-EN-UN (RDV 3 ÉTAPES + ESTIMATEUR TND)
+      ====================================================================== -->
+      <section id="rdv">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow" data-i18n="rdv.eyebrow">03 · Espace patient</p>
+            <h2 class="section-title font-serif" data-i18n="rdv.title">Rendez-vous en ligne & Estimateur indicatif</h2>
+          </div>
+        </div>
+
+        <div class="bento-card" style="overflow:hidden;">
+          <div class="tabs-header" role="tablist">
+            <button id="tabRdvBtn" type="button" class="tab-btn active" role="tab" aria-selected="true" data-i18n="rdv.tabBook">Prendre rendez-vous</button>
+            <button id="tabEstBtn" type="button" class="tab-btn" role="tab" aria-selected="false" data-i18n="rdv.tabEst">Estimateur indicatif (TND)</button>
+          </div>
+
+          <!-- ONGLET 1 : PRISE DE RDV EN 3 ÉTAPES -->
+          <div id="panelRdv" class="tab-panel">
+            <div id="rdvFormContainer" class="rdv-grid">
+              <!-- Étape 1 : Lieu -->
+              <div>
+                <div class="step-heading">
+                  <span class="step-badge">1</span>
+                  <span data-i18n="rdv.step1">Choisir le lieu</span>
+                </div>
+                <div id="locationSelector"></div>
+                <div style="background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:12px; margin-top:10px;">
+                  <svg viewBox="0 0 260 95" width="100%" height="84" style="background:#FFF; border-radius:8px; border:1px solid var(--border); margin-bottom:8px;" aria-hidden="true">
+                    <path d="M0 28 H260 M0 70 H260 M75 0 V95 M185 0 V95" stroke="#E2E8F0" stroke-width="4"/>
+                    <g id="mapPin" transform="translate(115, 40)">
+                      <circle cx="0" cy="0" r="13" fill="#1A626B" fill-opacity="0.2"/>
+                      <circle cx="0" cy="0" r="6" fill="#1A626B"/>
+                      <circle cx="0" cy="0" r="2.2" fill="#FFFFFF"/>
+                    </g>
+                  </svg>
+                  <p id="mapAccessTitle" style="font-size:0.8rem; font-weight:700; color:var(--navy);"></p>
+                  <p id="mapAccessDetail" style="font-size:0.74rem; color:var(--muted); margin-top:2px;"></p>
+                </div>
+              </div>
+
+              <!-- Étape 2 : Date & créneau -->
+              <div>
+                <div class="step-heading">
+                  <span class="step-badge">2</span>
+                  <span data-i18n="rdv.step2">Date & créneau</span>
+                </div>
+                <div style="background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:12px;">
+                  <div id="calWeekdays" class="cal-grid" style="font-size:0.72rem; font-weight:700; color:var(--muted); margin-bottom:8px;"></div>
+                  <div id="calendarGrid" class="cal-grid"></div>
+                </div>
+                <p style="font-size:0.8rem; font-weight:600; color:var(--navy); margin-top:12px;">
+                  <span data-i18n="rdv.slotsFor">Créneaux disponibles le</span>
+                  <strong id="selectedDayLabel" style="color:var(--teal);"></strong>
+                </p>
+                <div id="timeSlotsGrid" class="time-grid"></div>
+              </div>
+
+              <!-- Étape 3 : Coordonnées & SMS neutre -->
+              <form id="bookingForm" style="display:flex; flex-direction:column; gap:12px;">
+                <div class="step-heading" style="margin-bottom:0;">
+                  <span class="step-badge">3</span>
+                  <span data-i18n="rdv.step3">Vos coordonnées</span>
+                </div>
+                <div>
+                  <label for="patientName" class="field-label" data-i18n="rdv.nameLabel">Nom & Prénom</label>
+                  <input id="patientName" type="text" required class="field-input">
+                </div>
+                <div>
+                  <label for="patientPhone" class="field-label" data-i18n="rdv.phoneLabel">Téléphone mobile (+216)</label>
+                  <input id="patientPhone" type="tel" required class="field-input" placeholder="+216 XX XXX XXX">
+                </div>
+                <div>
+                  <label for="visitReason" class="field-label" data-i18n="rdv.reasonLabel">Motif administratif</label>
+                  <select id="visitReason" class="field-input"></select>
+                </div>
+                <div class="sms-preview">
+                  <strong style="color:var(--teal); display:block; margin-bottom:3px;" data-i18n="rdv.smsTitle">Aperçu du rappel SMS neutre (Loi n° 2004-63) :</strong>
+                  <span id="smsPreviewText"></span>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="rdv.submit">Confirmer la demande</button>
+              </form>
+            </div>
+
+            <!-- Confirmation simulée -->
+            <div id="rdvConfirmation" class="hidden" style="max-width:560px; margin:0 auto; text-align:center; padding:16px 0;">
+              <div style="width:52px; height:52px; border-radius:14px; background:var(--teal-soft); color:var(--teal); display:flex; align-items:center; justify-content:center; margin:0 auto 14px;">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              </div>
+              <h3 class="font-serif" style="font-size:1.35rem; color:var(--navy); margin-bottom:6px;" data-i18n="rdv.confTitle">Demande enregistrée (simulation)</h3>
+              <p style="font-size:0.86rem; color:var(--muted); margin-bottom:16px;" data-i18n="rdv.confSub">Un SMS neutre sans donnée médicale confirmera votre rendez-vous.</p>
+              <div id="confirmationSummary" style="background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:16px; text-align:start; font-size:0.86rem; margin-bottom:16px;"></div>
+              <button id="resetRdvBtn" type="button" class="btn btn-soft" data-i18n="rdv.reset">Nouvelle simulation</button>
+            </div>
+          </div>
+
+          <!-- ONGLET 2 : ESTIMATEUR INDICATIF EN TND -->
+          <div id="panelEst" class="tab-panel hidden">
+            <div class="est-grid">
+              <div style="display:flex; flex-direction:column; gap:14px;">
+                <div>
+                  <label for="estActSelect" class="field-label" data-i18n="est.actLabel">Type d'acte</label>
+                  <select id="estActSelect" class="field-input"></select>
+                </div>
+                <div>
+                  <label for="estApproachSelect" class="field-label" data-i18n="est.approachLabel">Voie d'abord</label>
+                  <select id="estApproachSelect" class="field-input"></select>
+                </div>
+                <div>
+                  <label for="estStaySelect" class="field-label" data-i18n="est.stayLabel">Séjour estimé</label>
+                  <select id="estStaySelect" class="field-input"></select>
+                </div>
+                <div>
+                  <label for="estCovSelect" class="field-label" data-i18n="est.covLabel">Prise en charge</label>
+                  <select id="estCovSelect" class="field-input"></select>
+                </div>
+              </div>
+
+              <div class="est-result-box">
+                <div class="est-price-banner">
+                  <div>
+                    <span style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.06em; color:#CBD5E1; display:block;" data-i18n="est.rangeTitle">Fourchette indicative (TND)</span>
+                    <span id="estSummaryLabel" style="font-size:0.86rem; font-weight:600; color:#FFFFFF;"></span>
+                  </div>
+                  <div id="estPriceValue" class="est-price-value"></div>
+                </div>
+                <p id="estCovNote" style="font-size:0.84rem; color:var(--ink);"></p>
+                <p style="font-size:0.75rem; color:var(--muted); border-top:1px solid var(--border); padding-top:10px;" data-i18n="est.disclaimer">
+                  Estimation purement indicative de maquette en Dinars Tunisiens (TND). Seul le devis remis après consultation et bilan fait foi.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 5 : LE PROFESSEUR & CONTACT
+      ====================================================================== -->
+      <section id="professeur">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow" data-i18n="prof.eyebrow">04 · Parcours & philosophie</p>
+            <h2 class="section-title font-serif" data-i18n="prof.title">Le Professeur Slim Jarboui</h2>
+          </div>
+        </div>
+        <div class="bento-card timeline-grid">
+          <div>
+            <span style="display:inline-flex; width:36px; height:36px; border-radius:10px; background:var(--navy); color:var(--gold-light); align-items:center; justify-content:center; font-weight:700; margin-bottom:10px;">01</span>
+            <h3 class="font-serif" style="font-size:1.05rem; color:var(--navy); margin-bottom:6px;" data-i18n="prof.s1Title">Parcours universitaire</h3>
+            <p style="font-size:0.86rem; color:var(--muted);" data-i18n="prof.s1Desc">Professeur en chirurgie digestive et viscérale à Tunis. Titres hospitalo-universitaires et sociétés savantes à compléter selon le CV validé.</p>
+          </div>
+          <div>
+            <span style="display:inline-flex; width:36px; height:36px; border-radius:10px; background:var(--teal); color:#FFF; align-items:center; justify-content:center; font-weight:700; margin-bottom:10px;">02</span>
+            <h3 class="font-serif" style="font-size:1.05rem; color:var(--navy); margin-bottom:6px;" data-i18n="prof.s2Title">Expertise chirurgicale</h3>
+            <p style="font-size:0.86rem; color:var(--muted);" data-i18n="prof.s2Desc">Chirurgie mini-invasive (cœlioscopie), chirurgie hépato-biliaire, pariétale et colorectale, avec protocoles de récupération améliorée.</p>
+          </div>
+          <div>
+            <span style="display:inline-flex; width:36px; height:36px; border-radius:10px; background:var(--gold); color:#FFF; align-items:center; justify-content:center; font-weight:700; margin-bottom:10px;">03</span>
+            <h3 class="font-serif" style="font-size:1.05rem; color:var(--navy); margin-bottom:6px;" data-i18n="prof.s3Title">Transmission & écoute</h3>
+            <p style="font-size:0.86rem; color:var(--muted);" data-i18n="prof.s3Desc">Enseignement universitaire, recherche clinique et explication claire du parcours opératoire pour accompagner chaque patient.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow" data-i18n="contact.eyebrow">05 · Accès & secrétariat</p>
+            <h2 class="section-title font-serif" data-i18n="contact.title">Lieux & Contact</h2>
+          </div>
+        </div>
+        <div class="contact-grid">
+          <div class="bento-card contact-card">
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <p style="font-size:0.74rem; font-weight:700; text-transform:uppercase; color:var(--muted);" data-i18n="contact.addrLabel">Adresse du cabinet</p>
+              <p style="font-size:0.9rem; font-weight:700; color:var(--navy); margin-top:4px;" data-i18n="contact.addrVal">Centre Urbain Nord, Tunis</p>
+              <p style="font-size:0.76rem; color:var(--muted);" data-i18n="contact.addrSub">Adresse exacte à confirmer</p>
+            </div>
+          </div>
+          <div class="bento-card contact-card">
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <p style="font-size:0.74rem; font-weight:700; text-transform:uppercase; color:var(--muted);" data-i18n="contact.phoneLabel">Secrétariat</p>
+              <p style="font-size:0.9rem; font-weight:700; color:var(--navy); margin-top:4px;" dir="ltr">+216 XX XXX XXX</p>
+              <p style="font-size:0.76rem; color:var(--muted);" data-i18n="contact.phoneSub">contact@dr-slim-jarboui.tn</p>
+            </div>
+          </div>
+          <div class="bento-card contact-card">
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <div>
+              <p style="font-size:0.74rem; font-weight:700; text-transform:uppercase; color:var(--muted);" data-i18n="contact.hoursLabel">Horaires</p>
+              <p style="font-size:0.9rem; font-weight:700; color:var(--navy); margin-top:4px;" data-i18n="contact.hoursVal">Lundi au Vendredi</p>
+              <p style="font-size:0.76rem; color:var(--muted);" data-i18n="contact.hoursSub">08:30 – 17:00 (Sur rendez-vous)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <strong style="color:var(--navy);" data-i18n="footer.brand">Pr. Slim Jarboui · Chirurgie Digestive & Viscérale — Tunis</strong>
+        <span data-i18n="footer.disclaimer">Les informations présentées sur ce portail sont générales et ne remplacent pas un avis médical personnalisé.</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================================
+       MODALE DE LECTURE ACCESSIBLE
+  ========================================================================= -->
+  <div id="readingModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button id="closeModalBtn" type="button" class="modal-close" aria-label="Fermer">
+        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <span id="modalTag" style="display:inline-block; padding:4px 12px; border-radius:999px; background:var(--teal-soft); color:var(--teal); font-size:0.74rem; font-weight:700; margin-bottom:10px;"></span>
+      <h3 id="modalTitle" class="font-serif" style="font-size:1.35rem; color:var(--navy); margin-bottom:14px; padding-inline-end:30px;"></h3>
+      <div id="modalBody" style="font-size:0.9rem; color:var(--ink); display:flex; flex-direction:column; gap:10px;"></div>
+      <div style="margin-top:20px; padding-top:14px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+        <span style="font-size:0.75rem; color:var(--muted);" data-i18n="pub.modalNote">Contenu illustratif de maquette — à valider par le Pr. Slim Jarboui.</span>
+        <button id="closeModalFooterBtn" type="button" class="btn btn-primary" style="padding:8px 16px; font-size:0.8rem;" data-i18n="pub.close">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       LOGIQUE TRILINGUE (FR / EN / AR) & INTERACTIVITÉ COMPLÈTE
+  ========================================================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      /* -----------------------------------------------------------------------
+         DICTIONNAIRE COMPLET FR / EN / AR
+      ----------------------------------------------------------------------- */
+      const I18N = {
+        fr: {
+          dir: 'ltr',
+          title: 'Pr. Slim Jarboui — Portail Clinique · Chirurgie Digestive & Viscérale (Tunis)',
+          static: {
+            'brand.name': 'Pr. Slim Jarboui',
+            'brand.specialty': 'Chirurgie Digestive',
+            'nav.portal': 'Portail Clinique',
+            'nav.overview': "Vue d'ensemble",
+            'nav.interventions': 'Interventions & 3D',
+            'nav.publications': 'Publications & Cas',
+            'nav.booking': 'Prendre rendez-vous',
+            'nav.professor': 'Le Professeur',
+            'nav.contact': 'Lieux & Contact',
+            'rail.location': 'Centre Urbain Nord · Tunis',
+            'rail.hours': 'Lun – Ven · Sur rendez-vous',
+            'rail.cta': 'Réserver un créneau',
+            'topbar.portal': 'Portail Pr. Jarboui',
+            'topbar.law': 'Données protégées · Loi n° 2004-63',
+            'hero.badge': 'Professeur Hospitalo-Universitaire · Tunis',
+            'hero.title1': 'La précision chirurgicale,',
+            'hero.title2': 'la clarté à chaque étape du parcours.',
+            'hero.desc': 'Cabinet spécialisé en chirurgie digestive, viscérale et mini-invasive au Centre Urbain Nord. Un portail pensé pour vous informer avec rigueur et simplifier la prise de rendez-vous.',
+            'hero.ctaBook': 'Prendre rendez-vous',
+            'hero.ctaExplore': 'Découvrir les interventions',
+            'hero.slotsTitle': 'Prochains créneaux disponibles',
+            'hero.slotsSub': "Cliquez pour pré-remplir l'agenda",
+            'hero.online': 'En ligne',
+            'hero.kpiTitle': 'Repères cliniques',
+            'hero.kpi1': 'Schémas pédagogiques',
+            'hero.kpi2': 'Voie mini-invasive',
+            'hero.kpi3': 'Centre Urbain Nord',
+            'int.eyebrow': "01 · Domaines d'expertise",
+            'int.title': "Explorateur d'interventions & schémas 3D",
+            'int.subtitle': "Sélectionnez une spécialité pour consulter les étapes du parcours et l'animation pédagogique associée.",
+            'int.schemaLabel': 'Schéma pédagogique animé',
+            'int.schemaNote': 'Support pédagogique illustratif — ne remplace pas un avis chirurgical personnalisé.',
+            'pub.eyebrow': '02 · Recherche & transmission',
+            'pub.title': 'Publications & Cas de la semaine',
+            'pub.notice': 'Exemples de maquette non attribués — contenus scientifiques à valider par le Pr. Slim Jarboui.',
+            'pub.modalNote': 'Contenu illustratif de maquette — à valider par le Pr. Slim Jarboui.',
+            'pub.close': 'Fermer',
+            'rdv.eyebrow': '03 · Espace patient',
+            'rdv.title': 'Rendez-vous en ligne & Estimateur indicatif',
+            'rdv.tabBook': 'Prendre rendez-vous',
+            'rdv.tabEst': 'Estimateur indicatif (TND)',
+            'rdv.step1': 'Choisir le lieu',
+            'rdv.step2': 'Date & créneau (Déc. 2026)',
+            'rdv.step3': 'Vos coordonnées',
+            'rdv.slotsFor': 'Créneaux disponibles le',
+            'rdv.nameLabel': 'Nom & Prénom',
+            'rdv.phoneLabel': 'Téléphone mobile (+216)',
+            'rdv.reasonLabel': 'Motif administratif',
+            'rdv.smsTitle': 'Aperçu du rappel SMS neutre (Loi n° 2004-63) :',
+            'rdv.submit': 'Confirmer la demande',
+            'rdv.confTitle': 'Demande enregistrée (simulation)',
+            'rdv.confSub': 'Un SMS neutre sans donnée médicale confirmera votre rendez-vous.',
+            'rdv.reset': 'Nouvelle simulation',
+            'est.actLabel': "Type d'acte",
+            'est.approachLabel': "Voie d'abord",
+            'est.stayLabel': 'Séjour estimé',
+            'est.covLabel': 'Prise en charge',
+            'est.rangeTitle': 'Fourchette indicative (TND)',
+            'est.disclaimer': 'Estimation purement indicative de maquette en Dinars Tunisiens (TND). Seul le devis remis après consultation et bilan fait foi.',
+            'prof.eyebrow': '04 · Parcours & philosophie',
+            'prof.title': 'Le Professeur Slim Jarboui',
+            'prof.s1Title': 'Parcours universitaire',
+            'prof.s1Desc': 'Professeur en chirurgie digestive et viscérale à Tunis. Titres hospitalo-universitaires et sociétés savantes à compléter selon le CV validé.',
+            'prof.s2Title': 'Expertise chirurgicale',
+            'prof.s2Desc': 'Chirurgie mini-invasive (cœlioscopie), chirurgie hépato-biliaire, pariétale et colorectale, avec protocoles de récupération améliorée.',
+            'prof.s3Title': 'Transmission & écoute',
+            'prof.s3Desc': 'Enseignement universitaire, recherche clinique et explication claire du parcours opératoire pour accompagner chaque patient.',
+            'contact.eyebrow': '05 · Accès & secrétariat',
+            'contact.title': 'Lieux & Contact',
+            'contact.addrLabel': 'Adresse du cabinet',
+            'contact.addrVal': 'Centre Urbain Nord, Tunis',
+            'contact.addrSub': 'Adresse exacte à confirmer',
+            'contact.phoneLabel': 'Secrétariat',
+            'contact.phoneSub': 'contact@dr-slim-jarboui.tn',
+            'contact.hoursLabel': 'Horaires',
+            'contact.hoursVal': 'Lundi au Vendredi',
+            'contact.hoursSub': '08:30 – 17:00 (Sur rendez-vous)',
+            'footer.brand': 'Pr. Slim Jarboui · Chirurgie Digestive & Viscérale — Tunis',
+            'footer.disclaimer': 'Les informations présentées sur ce portail sont générales et ne remplacent pas un avis médical personnalisé.'
+          },
+          breadcrumbs: {
+            accueil: "Vue d'ensemble",
+            interventions: 'Interventions & 3D',
+            publications: 'Publications & Cas',
+            rdv: 'Prendre rendez-vous',
+            professeur: 'Le Professeur',
+            contact: 'Lieux & Contact'
+          },
+          quickSlots: [
+            { day: 14, time: '09:30', label: 'Lun 14 Déc', place: 'Centre Urbain Nord' },
+            { day: 15, time: '14:00', label: 'Mar 15 Déc', place: 'Centre Urbain Nord' },
+            { day: 17, time: '10:30', label: 'Jeu 17 Déc', place: 'Clinique partenaire' }
+          ],
+          playLabel: 'Lecture',
+          pauseLabel: 'Pause',
+          stepPrefix: 'Étape',
+          durationPrefix: 'Durée indicative :',
+          interventions: [
+            {
+              badge: 'Voie mini-invasive',
+              title: 'Chirurgie mini-invasive (cœlioscopie)',
+              duration: '45 à 90 min',
+              desc: 'Technique opératoire réalisée par micro-incisions sous caméra haute définition, réduisant les douleurs post-opératoires et accélérant la récupération.',
+              steps: [
+                { phase: 'Préparation', text: "Bilan préopératoire et consultation d'anesthésie." },
+                { phase: 'Geste mini-invasif', text: 'Accès millimétrique sous contrôle vidéo haute précision.' },
+                { phase: 'Suivi & récupération', text: 'Mobilisation précoce et contrôle au cabinet.' }
+              ],
+              animSteps: [
+                '1. Préparation : micro-incisions de 5 à 10 mm préservant la paroi.',
+                '2. Geste mini-invasif : visualisation agrandie haute définition.',
+                '3. Suivi : fermeture discrète et retour rapide à domicile.'
+              ]
+            },
+            {
+              badge: 'Paroi abdominale',
+              title: 'Hernies de la paroi abdominale',
+              duration: '40 à 75 min',
+              desc: 'Prise en charge des hernies inguinales, ombilicales et éventrations par renforcement pariétal adapté, souvent en chirurgie ambulatoire.',
+              steps: [
+                { phase: 'Préparation', text: "Examen clinique et choix de la voie d'abord." },
+                { phase: 'Geste mini-invasif', text: 'Réintégration et mise en place d’un renfort souple.' },
+                { phase: 'Suivi & récupération', text: 'Reprise progressive des activités physiques.' }
+              ],
+              animSteps: [
+                "1. Préparation : repérage précis de l'orifice herniaire.",
+                '2. Geste : positionnement du renfort biocompatible.',
+                '3. Suivi : consolidation durable de la paroi.'
+              ]
+            },
+            {
+              badge: 'Hépato-biliaire',
+              title: 'Voies biliaires & vésicule',
+              duration: '60 à 120 min',
+              desc: 'Traitement des calculs biliaires (cholécystectomie) et pathologies des voies biliaires en coordination avec la gastro-entérologie.',
+              steps: [
+                { phase: 'Préparation', text: 'Échographie / IRM biliaire et bilan hépatique.' },
+                { phase: 'Geste mini-invasif', text: 'Ablation sécurisée sous contrôle anatomique strict.' },
+                { phase: 'Suivi & récupération', text: 'Adaptation alimentaire simple et suivi clinique.' }
+              ],
+              animSteps: [
+                '1. Préparation : cartographie des voies biliaires.',
+                '2. Geste : contrôle sécurisé et ablation de la vésicule.',
+                '3. Suivi : suites allégées et reprise alimentaire rapide.'
+              ]
+            },
+            {
+              badge: 'Chirurgie digestive',
+              title: 'Chirurgie colorectale',
+              duration: '90 à 180 min',
+              desc: 'Prise en charge des pathologies du côlon et du rectum au sein d’un parcours pluridisciplinaire structuré (RAAC).',
+              steps: [
+                { phase: 'Préparation', text: 'Décision concertée et préparation nutritionnelle.' },
+                { phase: 'Geste mini-invasif', text: 'Résection ciblée et rétablissement de continuité.' },
+                { phase: 'Suivi & récupération', text: 'Récupération améliorée et suivi régulier.' }
+              ],
+              animSteps: [
+                '1. Préparation : planification sur imagerie dédiée.',
+                '2. Geste : résection précise respectant les repères.',
+                '3. Suivi : protocole RAAC et accompagnement dédié.'
+              ]
+            }
+          ],
+          filters: [
+            { id: 'all', label: 'Tous' },
+            { id: 'digestive', label: 'Chirurgie digestive' },
+            { id: 'paroi', label: 'Paroi abdominale' },
+            { id: 'parcours', label: 'Parcours patient' },
+            { id: 'cas', label: 'Cas clinique' }
+          ],
+          featuredCase: {
+            badge: 'Le Cas de la Semaine',
+            tag: 'Pédagogie · Anonymisé',
+            title: "Prise en charge mini-invasive d'une lithiase biliaire compliquée",
+            summary: 'Analyse structurée du raisonnement clinique, de l’imagerie préopératoire et des suites simplifiées par cœlioscopie.',
+            note: 'Anonymisé à visée pédagogique · Ne remplace pas un avis médical.',
+            cta: "Lire l'étude de cas",
+            content: [
+              'Présentation : patient adressé pour douleurs biliaires récidivantes confirmées par échographie et bilan biologique.',
+              'Stratégie : cholécystectomie par voie cœlioscopique après stabilisation, avec contrôle rigoureux des repères anatomiques.',
+              'Évolution : suites simples, reprise alimentaire précoce et consultation de contrôle à 15 jours.'
+            ]
+          },
+          articles: [
+            {
+              id: 'a1', cat: 'digestive', catLabel: 'Chirurgie digestive',
+              title: 'Chirurgie mini-invasive des pathologies digestives',
+              summary: 'Principes de sélection, préparation et bénéfices de la cœlioscopie.',
+              cta: "Lire l'aperçu",
+              content: ['La chirurgie mini-invasive traite de nombreuses pathologies digestives avec une précision accrue et un traumatisme pariétal réduit.', 'Un bilan complet précède chaque indication pour expliquer clairement le séjour et la convalescence.']
+            },
+            {
+              id: 'a2', cat: 'paroi', catLabel: 'Paroi abdominale',
+              title: 'Hernies abdominales : quand consulter ?',
+              summary: 'Signes d’alerte, options de réparation et reprise des efforts.',
+              cta: "Lire l'aperçu",
+              content: ['Une hernie se manifeste souvent par une gêne ou une tuméfaction à l’effort. Consulter tôt évite les complications en urgence.', 'Le choix technique dépend de la localisation et du profil de chaque patient.']
+            },
+            {
+              id: 'a3', cat: 'parcours', catLabel: 'Parcours patient',
+              title: 'Bien préparer sa consultation chirurgicale',
+              summary: 'Examens d’imagerie, ordonnances et questions utiles à préparer.',
+              cta: "Lire l'aperçu",
+              content: ['Apportez vos comptes rendus d’échographie, scanner ou IRM ainsi que la liste de vos traitements habituels.', 'Noter vos questions à l’avance permet d’aborder sereinement chaque étape.']
+            },
+            {
+              id: 'a4', cat: 'digestive', catLabel: 'Chirurgie digestive',
+              title: 'Récupération améliorée après chirurgie (RAAC)',
+              summary: 'Comment la coordination réduit la fatigue et la durée de séjour.',
+              cta: "Lire l'aperçu",
+              content: ['Les protocoles RAAC associent information claire, gestion optimisée de la douleur et mobilisation précoce.', 'Cette approche place le patient au cœur de son rétablissement.']
+            }
+          ],
+          locations: {
+            cabinet: { title: 'Cabinet — Centre Urbain Nord', sub: 'Consultations & suivis · Tunis', detail: "Parking patient à proximité · Accès facile depuis l'avenue principale." },
+            clinique: { title: 'Clinique partenaire', sub: 'Interventions programmées · Tunis', detail: 'Plateau technique chirurgical & hospitalisation · Tunis.' }
+          },
+          weekdays: ['Lu', 'Ma', 'Me', 'Je', 'Ve', 'Sa', 'Di'],
+          monthLabel: 'Décembre',
+          namePlaceholder: 'Ex. Amine Ben Salem',
+          reasons: ['1ère consultation spécialisée', 'Suivi post-opératoire', 'Avis chirurgical / Dossier'],
+          smsTemplate: (day, time, loc) => `Rappel : RDV confirmé le ${day} Déc. à ${time} (${loc}). Aucune donnée médicale incluse.`,
+          confFields: { patient: 'Patient', loc: 'Lieu', slot: 'Créneau', reason: 'Motif', sms: 'SMS neutre' },
+          est: {
+            acts: [
+              { id: 'consult', label: 'Consultation spécialisée', min: 90, max: 130 },
+              { id: 'hernie', label: 'Cure de hernie pariétale', min: 1800, max: 2800 },
+              { id: 'vesicule', label: 'Cholécystectomie (vésicule)', min: 2600, max: 3900 },
+              { id: 'colorectal', label: 'Chirurgie colorectale', min: 5200, max: 7800 }
+            ],
+            approaches: [
+              { id: 'std', label: 'Consultation / Standard', add: 0 },
+              { id: 'coelio', label: 'Cœlioscopie (mini-invasive)', add: 450 },
+              { id: 'ouverte', label: 'Voie ouverte classique', add: 150 }
+            ],
+            stays: [
+              { id: 'ext', label: 'Externe / Ambulatoire', add: 0 },
+              { id: '24h', label: 'Hospitalisation 24–48h', add: 650 },
+              { id: '72h', label: 'Hospitalisation 3–5 jours', add: 1600 }
+            ],
+            covs: [
+              { id: 'cnam', label: 'CNAM (prise en charge partielle)', note: 'Prise en charge selon le barème CNAM en vigueur et accord préalable si nécessaire.' },
+              { id: 'assur', label: 'Assurance privée / Mutuelle', note: 'Remboursement selon votre contrat d’assurance complémentaire sur présentation du devis.' },
+              { id: 'libre', label: 'Hors convention', note: 'Règlement direct avec remise de note d’honoraires détaillée.' }
+            ]
+          }
+        },
+
+        en: {
+          dir: 'ltr',
+          title: 'Prof. Slim Jarboui — Clinical Portal · Digestive & Visceral Surgery (Tunis)',
+          static: {
+            'brand.name': 'Prof. Slim Jarboui',
+            'brand.specialty': 'Digestive Surgery',
+            'nav.portal': 'Clinical Portal',
+            'nav.overview': 'Overview',
+            'nav.interventions': 'Procedures & 3D',
+            'nav.publications': 'Publications & Cases',
+            'nav.booking': 'Book Appointment',
+            'nav.professor': 'The Professor',
+            'nav.contact': 'Locations & Contact',
+            'rail.location': 'Centre Urbain Nord · Tunis',
+            'rail.hours': 'Mon – Fri · By appointment',
+            'rail.cta': 'Book a time slot',
+            'topbar.portal': 'Prof. Jarboui Portal',
+            'topbar.law': 'Data Protected · Law No. 2004-63',
+            'hero.badge': 'University Hospital Professor · Tunis',
+            'hero.title1': 'Surgical precision,',
+            'hero.title2': 'clarity at every step of your care.',
+            'hero.desc': 'Specialized practice in digestive, visceral, and minimally invasive surgery at Centre Urbain Nord, Tunis. Designed to inform clearly and streamline appointment booking.',
+            'hero.ctaBook': 'Book an appointment',
+            'hero.ctaExplore': 'Explore procedures',
+            'hero.slotsTitle': 'Next available slots',
+            'hero.slotsSub': 'Click to pre-fill the booking calendar',
+            'hero.online': 'Online',
+            'hero.kpiTitle': 'Clinical highlights',
+            'hero.kpi1': '3D visual guides',
+            'hero.kpi2': 'Minimally invasive',
+            'hero.kpi3': 'Centre Urbain Nord',
+            'int.eyebrow': '01 · Areas of expertise',
+            'int.title': 'Procedures Explorer & 3D Diagrams',
+            'int.subtitle': 'Select a specialty to review the care pathway and interactive educational diagram.',
+            'int.schemaLabel': 'Animated educational diagram',
+            'int.schemaNote': 'Illustrative educational visual — does not replace personalized surgical advice.',
+            'pub.eyebrow': '02 · Research & education',
+            'pub.title': 'Publications & Case of the Week',
+            'pub.notice': 'Unattributed mockup examples — scientific content to be validated by Prof. Slim Jarboui.',
+            'pub.modalNote': 'Illustrative mockup content — to be validated by Prof. Slim Jarboui.',
+            'pub.close': 'Close',
+            'rdv.eyebrow': '03 · Patient portal',
+            'rdv.title': 'Online Booking & Indicative Estimator',
+            'rdv.tabBook': 'Book Appointment',
+            'rdv.tabEst': 'Indicative Estimator (TND)',
+            'rdv.step1': 'Choose location',
+            'rdv.step2': 'Date & time slot (Dec 2026)',
+            'rdv.step3': 'Your details',
+            'rdv.slotsFor': 'Available slots on',
+            'rdv.nameLabel': 'Full Name',
+            'rdv.phoneLabel': 'Mobile Phone (+216)',
+            'rdv.reasonLabel': 'Administrative reason',
+            'rdv.smsTitle': 'Neutral SMS reminder preview (Law No. 2004-63):',
+            'rdv.submit': 'Confirm request',
+            'rdv.confTitle': 'Request recorded (simulation)',
+            'rdv.confSub': 'A neutral SMS without medical data will confirm your appointment.',
+            'rdv.reset': 'New simulation',
+            'est.actLabel': 'Procedure type',
+            'est.approachLabel': 'Surgical approach',
+            'est.stayLabel': 'Estimated stay',
+            'est.covLabel': 'Coverage',
+            'est.rangeTitle': 'Indicative range (TND)',
+            'est.disclaimer': 'Purely indicative mockup estimate in Tunisian Dinars (TND). Only an official quote issued after consultation is binding.',
+            'prof.eyebrow': '04 · Background & philosophy',
+            'prof.title': 'Professor Slim Jarboui',
+            'prof.s1Title': 'Academic background',
+            'prof.s1Desc': 'Professor of Digestive and Visceral Surgery in Tunis. University titles and medical societies to be completed per validated CV.',
+            'prof.s2Title': 'Surgical expertise',
+            'prof.s2Desc': 'Minimally invasive (laparoscopic) surgery, hepatobiliary, abdominal wall, and colorectal surgery with enhanced recovery protocols.',
+            'prof.s3Title': 'Teaching & patient care',
+            'prof.s3Desc': 'University teaching, clinical research, and clear explanation of the surgical pathway to support every patient.',
+            'contact.eyebrow': '05 · Access & secretariat',
+            'contact.title': 'Locations & Contact',
+            'contact.addrLabel': 'Practice address',
+            'contact.addrVal': 'Centre Urbain Nord, Tunis',
+            'contact.addrSub': 'Exact street address to be confirmed',
+            'contact.phoneLabel': 'Secretariat',
+            'contact.phoneSub': 'contact@dr-slim-jarboui.tn',
+            'contact.hoursLabel': 'Opening hours',
+            'contact.hoursVal': 'Monday to Friday',
+            'contact.hoursSub': '08:30 – 17:00 (By appointment)',
+            'footer.brand': 'Prof. Slim Jarboui · Digestive & Visceral Surgery — Tunis',
+            'footer.disclaimer': 'Information provided on this portal is general and does not replace personalized medical advice.'
+          },
+          breadcrumbs: {
+            accueil: 'Overview',
+            interventions: 'Procedures & 3D',
+            publications: 'Publications & Cases',
+            rdv: 'Book Appointment',
+            professeur: 'The Professor',
+            contact: 'Locations & Contact'
+          },
+          quickSlots: [
+            { day: 14, time: '09:30', label: 'Mon Dec 14', place: 'Centre Urbain Nord' },
+            { day: 15, time: '14:00', label: 'Tue Dec 15', place: 'Centre Urbain Nord' },
+            { day: 17, time: '10:30', label: 'Thu Dec 17', place: 'Partner Clinic' }
+          ],
+          playLabel: 'Play',
+          pauseLabel: 'Pause',
+          stepPrefix: 'Step',
+          durationPrefix: 'Indicative duration:',
+          interventions: [
+            {
+              badge: 'Minimally invasive',
+              title: 'Minimally Invasive Surgery (Laparoscopy)',
+              duration: '45 to 90 min',
+              desc: 'Performed through millimeter-sized incisions using a high-definition camera, reducing postoperative pain and speeding up recovery.',
+              steps: [
+                { phase: 'Preparation', text: 'Preoperative assessment and anesthesia consultation.' },
+                { phase: 'Minimally invasive step', text: 'Keyhole access under high-precision video guidance.' },
+                { phase: 'Follow-up & recovery', text: 'Early mobilization and outpatient follow-up.' }
+              ],
+              animSteps: [
+                '1. Preparation: 5–10 mm micro-incisions preserving abdominal muscles.',
+                '2. Minimally invasive step: magnified HD visualization.',
+                '3. Follow-up: discreet closure and faster return home.'
+              ]
+            },
+            {
+              badge: 'Abdominal wall',
+              title: 'Abdominal Wall Hernias',
+              duration: '40 to 75 min',
+              desc: 'Management of inguinal, umbilical, and incisional hernias with tailored wall reinforcement, often as day surgery.',
+              steps: [
+                { phase: 'Preparation', text: 'Clinical exam and selection of the optimal approach.' },
+                { phase: 'Minimally invasive step', text: 'Reduction and placement of a biocompatible mesh.' },
+                { phase: 'Follow-up & recovery', text: 'Gradual return to physical activity.' }
+              ],
+              animSteps: [
+                '1. Preparation: accurate identification of the hernia defect.',
+                '2. Procedure: tension-free mesh reinforcement.',
+                '3. Follow-up: durable wall consolidation.'
+              ]
+            },
+            {
+              badge: 'Hepatobiliary',
+              title: 'Gallbladder & Biliary Tract',
+              duration: '60 to 120 min',
+              desc: 'Treatment of gallstones (cholecystectomy) and biliary tract disorders in close coordination with gastroenterology.',
+              steps: [
+                { phase: 'Preparation', text: 'Biliary ultrasound / MRI and liver lab panel.' },
+                { phase: 'Minimally invasive step', text: 'Safe removal under strict anatomical control.' },
+                { phase: 'Follow-up & recovery', text: 'Simple dietary guidance and clinical check-up.' }
+              ],
+              animSteps: [
+                '1. Preparation: mapping of the main biliary ducts.',
+                '2. Procedure: secure control and gallbladder removal.',
+                '3. Follow-up: smooth recovery and early diet resumption.'
+              ]
+            },
+            {
+              badge: 'Digestive surgery',
+              title: 'Colorectal Surgery',
+              duration: '90 to 180 min',
+              desc: 'Management of colon and rectal conditions within a structured multidisciplinary Enhanced Recovery (ERAS) pathway.',
+              steps: [
+                { phase: 'Preparation', text: 'Multidisciplinary review and nutritional prep.' },
+                { phase: 'Minimally invasive step', text: 'Targeted resection and continuity restoration.' },
+                { phase: 'Follow-up & recovery', text: 'Enhanced recovery and regular clinical follow-up.' }
+              ],
+              animSteps: [
+                '1. Preparation: planning on dedicated imaging.',
+                '2. Procedure: precise resection respecting landmarks.',
+                '3. Follow-up: ERAS protocol and tailored support.'
+              ]
+            }
+          ],
+          filters: [
+            { id: 'all', label: 'All' },
+            { id: 'digestive', label: 'Digestive Surgery' },
+            { id: 'paroi', label: 'Abdominal Wall' },
+            { id: 'parcours', label: 'Patient Pathway' },
+            { id: 'cas', label: 'Clinical Case' }
+          ],
+          featuredCase: {
+            badge: 'Case of the Week',
+            tag: 'Educational · Anonymized',
+            title: 'Minimally invasive management of complicated gallstone disease',
+            summary: 'Structured review of clinical reasoning, preoperative imaging, and simplified laparoscopic recovery.',
+            note: 'Anonymized for educational purposes · Does not replace medical advice.',
+            cta: 'Read case study',
+            content: [
+              'Presentation: patient referred for recurrent biliary pain confirmed by ultrasound and liver blood tests.',
+              'Strategy: laparoscopic cholecystectomy following stabilization, with strict identification of anatomical landmarks.',
+              'Outcome: uneventful recovery, early diet resumption, and 15-day follow-up consultation.'
+            ]
+          },
+          articles: [
+            {
+              id: 'a1', cat: 'digestive', catLabel: 'Digestive Surgery',
+              title: 'Minimally invasive digestive surgery',
+              summary: 'Selection criteria, preparation, and benefits of laparoscopy.',
+              cta: 'Read preview',
+              content: ['Minimally invasive surgery treats many digestive conditions with higher precision and less wall trauma.', 'A thorough workup precedes every procedure to clearly explain the stay and recovery.']
+            },
+            {
+              id: 'a2', cat: 'paroi', catLabel: 'Abdominal Wall',
+              title: 'Abdominal hernias: when to consult?',
+              summary: 'Warning signs, repair options, and returning to exercise.',
+              cta: 'Read preview',
+              content: ['A hernia often presents as discomfort or a bulge during exertion. Early consultation helps prevent emergency complications.', 'The repair technique depends on location and patient profile.']
+            },
+            {
+              id: 'a3', cat: 'parcours', catLabel: 'Patient Pathway',
+              title: 'Preparing for your surgical consultation',
+              summary: 'Imaging reports, prescriptions, and helpful questions to bring.',
+              cta: 'Read preview',
+              content: ['Bring your ultrasound, CT, or MRI reports along with your current medication list.', 'Writing down your questions in advance helps cover every step calmly.']
+            },
+            {
+              id: 'a4', cat: 'digestive', catLabel: 'Digestive Surgery',
+              title: 'Enhanced Recovery After Surgery (ERAS)',
+              summary: 'How coordinated care reduces fatigue and hospital stay.',
+              cta: 'Read preview',
+              content: ['ERAS protocols combine clear patient information, optimized pain control, and early mobilization.', 'This approach places the patient at the center of recovery.']
+            }
+          ],
+          locations: {
+            cabinet: { title: 'Practice — Centre Urbain Nord', sub: 'Consultations & follow-up · Tunis', detail: 'Patient parking nearby · Easy access from the main avenue.' },
+            clinique: { title: 'Partner Clinic', sub: 'Scheduled procedures · Tunis', detail: 'Surgical operating suite & inpatient care · Tunis.' }
+          },
+          weekdays: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
+          monthLabel: 'December',
+          namePlaceholder: 'e.g. Amine Ben Salem',
+          reasons: ['First specialized consultation', 'Postoperative follow-up', 'Surgical opinion / File review'],
+          smsTemplate: (day, time, loc) => `Reminder: Appointment confirmed on Dec ${day} at ${time} (${loc}). No medical data included.`,
+          confFields: { patient: 'Patient', loc: 'Location', slot: 'Time slot', reason: 'Reason', sms: 'Neutral SMS' },
+          est: {
+            acts: [
+              { id: 'consult', label: 'Specialized consultation', min: 90, max: 130 },
+              { id: 'hernie', label: 'Abdominal hernia repair', min: 1800, max: 2800 },
+              { id: 'vesicule', label: 'Cholecystectomy (gallbladder)', min: 2600, max: 3900 },
+              { id: 'colorectal', label: 'Colorectal surgery', min: 5200, max: 7800 }
+            ],
+            approaches: [
+              { id: 'std', label: 'Consultation / Standard', add: 0 },
+              { id: 'coelio', label: 'Laparoscopy (minimally invasive)', add: 450 },
+              { id: 'ouverte', label: 'Classic open approach', add: 150 }
+            ],
+            stays: [
+              { id: 'ext', label: 'Outpatient / Day surgery', add: 0 },
+              { id: '24h', label: 'Hospital stay 24–48h', add: 650 },
+              { id: '72h', label: 'Hospital stay 3–5 days', add: 1600 }
+            ],
+            covs: [
+              { id: 'cnam', label: 'CNAM (partial coverage)', note: 'Coverage according to current CNAM schedule and prior approval when required.' },
+              { id: 'assur', label: 'Private insurance', note: 'Reimbursement according to your private policy upon submission of the quote.' },
+              { id: 'libre', label: 'Self-pay / Out-of-network', note: 'Direct payment with itemized fee receipt.' }
+            ]
+          }
+        },
+
+        ar: {
+          dir: 'rtl',
+          title: 'البروفيسور سليم الجربوعي — البوابة السريرية · جراحة الجهاز الهضمي والأحشاء (تونس)',
+          static: {
+            'brand.name': 'البروفيسور سليم الجربوعي',
+            'brand.specialty': 'جراحة الجهاز الهضمي والأحشاء',
+            'nav.portal': 'البوابة السريرية',
+            'nav.overview': 'نظرة عامة',
+            'nav.interventions': 'التدخلات والرسوم ثلاثية الأبعاد',
+            'nav.publications': 'المنشورات وحالة الأسبوع',
+            'nav.booking': 'حجز موعد',
+            'nav.professor': 'البروفيسور',
+            'nav.contact': 'الموقع والتواصل',
+            'rail.location': 'المركز العمراني الشمالي · تونس',
+            'rail.hours': 'الإثنين – الجمعة · بموعد مسبق',
+            'rail.cta': 'احجز موعدك الآن',
+            'topbar.portal': 'بوابة البروفيسور الجربوعي',
+            'topbar.law': 'حماية المعطيات · القانون عدد 63 لسنة 2004',
+            'hero.badge': 'أستاذ استشفائي جامعي · تونس',
+            'hero.title1': 'الدقة الجراحية،',
+            'hero.title2': 'والوضوح في كل مرحلة من مسار العلاج.',
+            'hero.desc': 'عيادة متخصصة في جراحة الجهاز الهضمي والأحشاء والجراحة بالمنظار بالمركز العمراني الشمالي بتونس. بوابة رقمية صُممت لتقديم معلومات طبية دقيقة وتسهيل حجز المواعيد.',
+            'hero.ctaBook': 'حجز موعد',
+            'hero.ctaExplore': 'استكشاف التدخلات الجراحية',
+            'hero.slotsTitle': 'أقرب المواعيد المتاحة',
+            'hero.slotsSub': 'انقر لملء جدول المواعيد تلقائياً',
+            'hero.online': 'متاح عبر الإنترنت',
+            'hero.kpiTitle': 'مؤشرات سريرية',
+            'hero.kpi1': 'رسوم توضيحية تفاعلية',
+            'hero.kpi2': 'جراحة بالمنظار',
+            'hero.kpi3': 'المركز العمراني الشمالي',
+            'int.eyebrow': '01 · مجالات الاختصاص',
+            'int.title': 'مستكشف التدخلات والرسوم التوضيحية',
+            'int.subtitle': 'اختر اختصاصاً للاطلاع على مراحل المسار العلاجي والرسم التوضيحي التفاعلي المرافق.',
+            'int.schemaLabel': 'رسم توضيحي تفاعلي متحرك',
+            'int.schemaNote': 'دعم توضيحي تثقيفي — لا يغني عن الاستشارة الجراحية الشخصية.',
+            'pub.eyebrow': '02 · البحث العلمي والتوعية',
+            'pub.title': 'المنشورات العلمية وحالة الأسبوع',
+            'pub.notice': 'أمثلة نموذجية غير منسوبة — محتوى علمي قيد المراجعة والاعتماد من طرف البروفيسور سليم الجربوعي.',
+            'pub.modalNote': 'محتوى توضيحي للنموذج — قيد الاعتماد من طرف البروفيسور سليم الجربوعي.',
+            'pub.close': 'إغلاق',
+            'rdv.eyebrow': '03 · فضاء المريض',
+            'rdv.title': 'حجز المواعيد والتقدير الأولي للتكلفة',
+            'rdv.tabBook': 'حجز موعد',
+            'rdv.tabEst': 'التقدير الأولي (بالدينار التونسي)',
+            'rdv.step1': 'اختيار المكان',
+            'rdv.step2': 'التاريخ والتوقيت (ديسمبر 2026)',
+            'rdv.step3': 'بياناتك الشخصية',
+            'rdv.slotsFor': 'المواعيد المتاحة يوم',
+            'rdv.nameLabel': 'الاسم واللقب',
+            'rdv.phoneLabel': 'رقم الهاتف الجوال (+216)',
+            'rdv.reasonLabel': 'سبب الزيارة الإداري',
+            'rdv.smsTitle': 'معاينة رسالة التذكير المحايدة (القانون عدد 63 لسنة 2004):',
+            'rdv.submit': 'تأكيد طلب الموعد',
+            'rdv.confTitle': 'تم تسجيل الطلب (محاكاة)',
+            'rdv.confSub': 'ستصلك رسالة نصية محايدة خالية من أي معطيات طبية لتأكيد موعدك.',
+            'rdv.reset': 'محاكاة جديدة',
+            'est.actLabel': 'نوع التدخل',
+            'est.approachLabel': 'الطريقة الجراحية',
+            'est.stayLabel': 'مدة الإقامة المقدرة',
+            'est.covLabel': 'التغطية الصحية',
+            'est.rangeTitle': 'النطاق التقديري (دينار تونسي)',
+            'est.disclaimer': 'تقدير أولي استرشادي للنموذج بالدينار التونسي (TND). يُعتمد فقط الكشف التقديري الرسمي المسلم بعد الفحص الطبي.',
+            'prof.eyebrow': '04 · المسيرة والمنهج الطبي',
+            'prof.title': 'البروفيسور سليم الجربوعي',
+            'prof.s1Title': 'المسيرة الجامعية',
+            'prof.s1Desc': 'أستاذ في جراحة الجهاز الهضمي والأحشاء بتونس. تُستكمل الشهادات الجامعية والجمعيات العلمية وفق السيرة الذاتية المعتمدة.',
+            'prof.s2Title': 'الخبرة الجراحية',
+            'prof.s2Desc': 'جراحة بالمنظار، جراحة الكبد والمرارة، جراحة جدار البطن والقولون والمستقيم وفق بروتوكولات التعافي السريع.',
+            'prof.s3Title': 'التكوين والإصغاء للمريض',
+            'prof.s3Desc': 'التدريس الجامعي والبحث السريري وشرح مسار العملية بوضوح لمرافقة كل مريض.',
+            'contact.eyebrow': '05 · الوصول والكتابة الطبية',
+            'contact.title': 'الموقع والتواصل',
+            'contact.addrLabel': 'عنوان العيادة',
+            'contact.addrVal': 'المركز العمراني الشمالي، تونس',
+            'contact.addrSub': 'العنوان الدقيق قيد التأكيد',
+            'contact.phoneLabel': 'الكتابة الطبية',
+            'contact.phoneSub': 'contact@dr-slim-jarboui.tn',
+            'contact.hoursLabel': 'أوقات العمل',
+            'contact.hoursVal': 'من الإثنين إلى الجمعة',
+            'contact.hoursSub': '08:30 – 17:00 (بموعد مسبق)',
+            'footer.brand': 'البروفيسور سليم الجربوعي · جراحة الجهاز الهضمي والأحشاء — تونس',
+            'footer.disclaimer': 'المعلومات الواردة في هذه البوابة عامة ولا تغني عن الاستشارة الطبية الشخصية.'
+          },
+          breadcrumbs: {
+            accueil: 'نظرة عامة',
+            interventions: 'التدخلات والرسوم',
+            publications: 'المنشورات وحالة الأسبوع',
+            rdv: 'حجز موعد',
+            professeur: 'البروفيسور',
+            contact: 'الموقع والتواصل'
+          },
+          quickSlots: [
+            { day: 14, time: '09:30', label: 'الإثنين 14 ديسمبر', place: 'المركز العمراني الشمالي' },
+            { day: 15, time: '14:00', label: 'الثلاثاء 15 ديسمبر', place: 'المركز العمراني الشمالي' },
+            { day: 17, time: '10:30', label: 'الخميس 17 ديسمبر', place: 'المصحة الشريكة' }
+          ],
+          playLabel: 'تشغيل',
+          pauseLabel: 'إيقاف مؤقت',
+          stepPrefix: 'المرحلة',
+          durationPrefix: 'المدة التقديرية:',
+          interventions: [
+            {
+              badge: 'جراحة بالمنظار',
+              title: 'الجراحة طفيفة التوغل (المنظار)',
+              duration: '45 إلى 90 دقيقة',
+              desc: 'تقنية جراحية تُجرى عبر شقوق دقيقة بكاميرا عالية الدقة، مما يقلل آلام ما بعد العملية ويسرّع التعافي والعودة للحياة اليومية.',
+              steps: [
+                { phase: 'التحضير', text: 'الفحص قبل العملية واستشارة طبيب التخدير.' },
+                { phase: 'التدخل بالمنظار', text: 'ولوج دقيق عبر شقوق مليمترية تحت المراقبة بالفيديو.' },
+                { phase: 'المتابعة والتعافي', text: 'حركة مبكرة ومتابعة منتظمة بالعيادة.' }
+              ],
+              animSteps: [
+                '1. التحضير: شقوق دقيقة من 5 إلى 10 مم تحافظ على عضلات البطن.',
+                '2. التدخل: رؤية مكبّرة عالية الدقة لمنطقة الجراحة.',
+                '3. المتابعة: إغلاق تجميلي دقيق وعودة سريعة إلى المنزل.'
+              ]
+            },
+            {
+              badge: 'جدار البطن',
+              title: 'فتق جدار البطن',
+              duration: '40 إلى 75 دقيقة',
+              desc: 'علاج الفتق الإربي والسرّي وفتق الجروح عبر تقوية جدار البطن بتقنيات حديثة، وغالباً ضمن جراحة اليوم الواحد.',
+              steps: [
+                { phase: 'التحضير', text: 'فحص سريري واختيار الطريقة الجراحية الأنسب.' },
+                { phase: 'التدخل بالمنظار', text: 'إرجاع الفتق ووضع شبكة داعمة متوافقة حيوياً.' },
+                { phase: 'المتابعة والتعافي', text: 'استئناف تدريجي للنشاط البدني.' }
+              ],
+              animSteps: [
+                '1. التحضير: تحديد دقيق لموضع الفتق في جدار البطن.',
+                '2. التدخل: تثبيت الشبكة الداعمة بدقة وأمان.',
+                '3. المتابعة: تقوية مستدامة لجدار البطن.'
+              ]
+            },
+            {
+              badge: 'الكبد والمرارة',
+              title: 'القنوات الصفراوية والمرارة',
+              duration: '60 إلى 120 دقيقة',
+              desc: 'علاج حصى المرارة (استئصال المرارة بالمنظار) وأمراض القنوات الصفراوية بالتنسيق مع طب الجهاز الهضمي.',
+              steps: [
+                { phase: 'التحضير', text: 'تصوير بالصدى أو الرنين المغناطيسي وتحاليل الكبد.' },
+                { phase: 'التدخل بالمنظار', text: 'استئصال آمن تحت مراقبة تشريحية دقيقة.' },
+                { phase: 'المتابعة والتعافي', text: 'نظام غذائي بسيط وزيارة مراقبة.' }
+              ],
+              animSteps: [
+                '1. التحضير: تحديد مسار القنوات الصفراوية بدقة.',
+                '2. التدخل: استئصال آمن للمرارة بالمنظار.',
+                '3. المتابعة: تعافٍ سلس وعودة سريعة للتغذية.'
+              ]
+            },
+            {
+              badge: 'جراحة هضمية',
+              title: 'جراحة القولون والمستقيم',
+              duration: '90 إلى 180 دقيقة',
+              desc: 'التكفل بأمراض القولون والمستقيم ضمن مسار متعدد الاختصاصات وبروتوكولات التعافي المحسّن بعد الجراحة.',
+              steps: [
+                { phase: 'التحضير', text: 'قرار طبي مشترك وتحضير غذائي قبل العملية.' },
+                { phase: 'التدخل بالمنظار', text: 'استئصال دقيق وإعادة توصيل الأمعاء.' },
+                { phase: 'المتابعة والتعافي', text: 'برنامج التعافي السريع ومراقبة منتظمة.' }
+              ],
+              animSteps: [
+                '1. التحضير: تخطيط دقيق بناءً على الأشعة.',
+                '2. التدخل: استئصال دقيق يحترم المعالم التشريحية.',
+                '3. المتابعة: بروتوكول التعافي السريع والمرافقة.'
+              ]
+            }
+          ],
+          filters: [
+            { id: 'all', label: 'الكل' },
+            { id: 'digestive', label: 'جراحة هضمية' },
+            { id: 'paroi', label: 'جدار البطن' },
+            { id: 'parcours', label: 'مسار المريض' },
+            { id: 'cas', label: 'حالة سريرية' }
+          ],
+          featuredCase: {
+            badge: 'حالة الأسبوع',
+            tag: 'تثقيف طبي · مجهولة الهوية',
+            title: 'التكفل بالمنظار بحالة حصى مرارية معقدة',
+            summary: 'تحليل منهجي للتشخيص السريري، الفحوصات الشعاعية قبل العملية، ومراحل التعافي السريع بفضل الجراحة بالمنظار.',
+            note: 'حالة مجهولة الهوية لغرض تثقيفي · لا تغني عن الاستشارة الطبية.',
+            cta: 'قراءة دراسة الحالة',
+            content: [
+              'العرض السريري: مريض يعاني من آلام صفراوية متكررة مؤكدة بالتصوير بالصدى وتحاليل الكبد.',
+              'الاستراتيجية: استئصال المرارة بالمنظار بعد استقرار الحالة مع مراقبة دقيقة للمعالم التشريحية.',
+              'التطور: تعافٍ سلس، استئناف مبكر للتغذية، وموعد مراقبة بعد 15 يوماً.'
+            ]
+          },
+          articles: [
+            {
+              id: 'a1', cat: 'digestive', catLabel: 'جراحة هضمية',
+              title: 'الجراحة بالمنظار لأمراض الجهاز الهضمي',
+              summary: 'معايير الاختيار والتحضير وفوائد الجراحة طفيفة التوغل.',
+              cta: 'قراءة الملخص',
+              content: ['تتيح الجراحة بالمنظار علاج العديد من أمراض الجهاز الهضمي بدقة عالية وألم أقل بعد العملية.', 'يسبق كل تدخل فحص شامل لشرح مراحل الإقامة والنقاهة بوضوح.']
+            },
+            {
+              id: 'a2', cat: 'paroi', catLabel: 'جدار البطن',
+              title: 'فتق جدار البطن: متى تجب الاستشارة؟',
+              summary: 'علامات الإنذار وخيارات الإصلاح والعودة للنشاط البدني.',
+              cta: 'قراءة الملخص',
+              content: ['يظهر الفتق غالباً على شكل انزعاج أو انتفاخ عند المجهود. الاستشارة المبكرة تقي من المضاعفات الطارئة.', 'يعتمد اختيار التقنية على موضع الفتق وحالة كل مريض.']
+            },
+            {
+              id: 'a3', cat: 'parcours', catLabel: 'مسار المريض',
+              title: 'كيف تحضّر لاستشارتك الجراحية؟',
+              summary: 'قائمة الأشعة والوصفات والأسئلة المفيدة قبل الموعد.',
+              cta: 'قراءة الملخص',
+              content: ['يُستحسن إحضار تقارير الصدى أو السكانير أو الرنين المغناطيسي وقائمة الأدوية الحالية.', 'تدوين أسئلتك مسبقاً يساعد على مناقشة كل التفاصيل بهدوء.']
+            },
+            {
+              id: 'a4', cat: 'digestive', catLabel: 'جراحة هضمية',
+              title: 'التعافي المحسّن بعد الجراحة (RAAC)',
+              summary: 'كيف يقلل التنسيق الطبي من التعب ومدة الإقامة بالمصحة.',
+              cta: 'قراءة الملخص',
+              content: ['تقوم بروتوكولات التعافي المحسّن على المعلومة الواضحة، التحكم الفعال في الألم، والحركة المبكرة.', 'هذا النهج يضع المريض في صميم مسار شفائه.']
+            }
+          ],
+          locations: {
+            cabinet: { title: 'العيادة — المركز العمراني الشمالي', sub: 'استشارات ومتابعة · تونس', detail: 'مأوى سيارات قريب للمرضى · سهولة الوصول من الشارع الرئيسي.' },
+            clinique: { title: 'المصحة الشريكة', sub: 'تدخلات جراحية مبرمجة · تونس', detail: 'قاعة عمليات مجهزة وإقامة استشفائية · تونس.' }
+          },
+          weekdays: ['إث', 'ثل', 'أر', 'خم', 'جم', 'سب', 'أح'],
+          monthLabel: 'ديسمبر',
+          namePlaceholder: 'مثال: أمين بن سالم',
+          reasons: ['أول استشارة متخصصة', 'متابعة بعد العملية', 'رأي جراحي / دراسة ملف'],
+          smsTemplate: (day, time, loc) => `تذكير: تم تأكيد موعدكم يوم ${day} ديسمبر على الساعة ${time} (${loc}). بدون أي معطيات طبية.`,
+          confFields: { patient: 'المريض', loc: 'المكان', slot: 'الموعد', reason: 'السبب', sms: 'رسالة محايدة' },
+          est: {
+            acts: [
+              { id: 'consult', label: 'استشارة طبية متخصصة', min: 90, max: 130 },
+              { id: 'hernie', label: 'علاج فتق جدار البطن', min: 1800, max: 2800 },
+              { id: 'vesicule', label: 'استئصال المرارة بالمنظار', min: 2600, max: 3900 },
+              { id: 'colorectal', label: 'جراحة القولون والمستقيم', min: 5200, max: 7800 }
+            ],
+            approaches: [
+              { id: 'std', label: 'استشارة / عادي', add: 0 },
+              { id: 'coelio', label: 'بالمنظار (طفيفة التوغل)', add: 450 },
+              { id: 'ouverte', label: 'جراحة تقليدية مفتوحة', add: 150 }
+            ],
+            stays: [
+              { id: 'ext', label: 'عيادة خارجية / يوم واحد', add: 0 },
+              { id: '24h', label: 'إقامة 24–48 ساعة', add: 650 },
+              { id: '72h', label: 'إقامة 3–5 أيام', add: 1600 }
+            ],
+            covs: [
+              { id: 'cnam', label: 'الصندوق الوطني للتأمين (CNAM)', note: 'تغطية جزئية وفق تعريفة الكنام المعمول بها والموافقة المسبقة عند الاقتضاء.' },
+              { id: 'assur', label: 'تأمين خاص / تعاضدية', note: 'استرجاع المصاريف حسب عقد التأمين التكميلي عند تقديم الكشف التقديري.' },
+              { id: 'libre', label: 'خارج الاتفاقية', note: 'دفع مباشر مع تسليم فاتورة مفصلة.' }
+            ]
+          }
+        }
+      };
+
+      /* Schémas SVG partagés pour les 4 interventions */
+      const INT_SVGS = [
+        `<svg viewBox="0 0 180 130" width="160" height="120" fill="none"><rect x="20" y="16" width="140" height="96" rx="16" fill="#EAF4F5" stroke="#1A626B" stroke-width="1.5"/><circle cx="90" cy="66" r="22" class="svg-pulse" fill="#B88A44" fill-opacity="0.24" stroke="#B88A44" stroke-width="1.5"/><line x1="52" y1="10" x2="82" y2="58" stroke="#0B1F3A" stroke-width="3" stroke-linecap="round"/><line x1="128" y1="10" x2="98" y2="58" stroke="#1A626B" stroke-width="3" stroke-linecap="round"/><circle cx="90" cy="66" r="5" fill="#0B1F3A"/></svg>`,
+        `<svg viewBox="0 0 180 130" width="160" height="120" fill="none"><path d="M22 65 Q90 32 158 65" stroke="#0B1F3A" stroke-width="3" fill="none"/><path d="M22 77 Q90 44 158 77" stroke="#1A626B" stroke-width="2" class="svg-flow" fill="none"/><rect x="64" y="48" width="52" height="32" rx="8" class="svg-pulse" fill="#B88A44" fill-opacity="0.25" stroke="#B88A44" stroke-width="1.5"/></svg>`,
+        `<svg viewBox="0 0 180 130" width="160" height="120" fill="none"><path d="M38 70 C38 36, 120 26, 138 58 C148 76, 118 92, 86 86 C60 82, 38 88, 38 70 Z" fill="#EAF4F5" stroke="#0B1F3A" stroke-width="2"/><circle cx="96" cy="78" r="14" class="svg-pulse" fill="#1A626B" fill-opacity="0.28" stroke="#1A626B" stroke-width="1.8"/><path d="M96 92 V116" stroke="#B88A44" stroke-width="2.5" class="svg-flow"/></svg>`,
+        `<svg viewBox="0 0 180 130" width="160" height="120" fill="none"><path d="M44 30 C44 20, 136 20, 136 42 C136 60, 48 60, 48 80 C48 100, 132 100, 132 112" stroke="#1A626B" stroke-width="10" stroke-linecap="round" stroke-opacity="0.25"/><path d="M44 30 C44 20, 136 20, 136 42 C136 60, 48 60, 48 80 C48 100, 132 100, 132 112" stroke="#0B1F3A" stroke-width="2.5" class="svg-flow" stroke-linecap="round"/><circle cx="92" cy="60" r="10" class="svg-pulse" fill="#B88A44" fill-opacity="0.35" stroke="#B88A44" stroke-width="1.5"/></svg>`
+      ];
+
+      /* -----------------------------------------------------------------------
+         ÉTAT GLOBAL DE L'APPLICATION
+      ----------------------------------------------------------------------- */
+      let currentLang = 'fr';
+      let activeSection = 'accueil';
+      let activeIntIdx = 0;
+      let activeAnimStep = 0;
+      let animPlaying = true;
+      let activeFilter = 'all';
+      let selectedLocKey = 'cabinet';
+      let selectedDay = 14;
+      let selectedTime = '09:30';
+      let lastSubmission = null;
+      let estState = { act: 'consult', approach: 'std', stay: 'ext', cov: 'cnam' };
+      let openModalId = null;
+
+      const availableDays = [14, 15, 16, 17, 18, 21, 22, 23, 24];
+      const slotsByDay = {
+        14: ['09:30', '11:00', '15:00'],
+        15: ['09:00', '14:00', '16:00'],
+        16: ['10:00', '11:30', '15:30'],
+        17: ['09:30', '10:30', '14:30'],
+        18: ['09:00', '11:00', '13:30'],
+        21: ['09:30', '11:30', '15:00'],
+        22: ['10:00', '14:00', '16:00'],
+        23: ['09:30', '11:00', '14:30'],
+        24: ['09:00', '10:30', '12:00']
+      };
+
+      /* -----------------------------------------------------------------------
+         FONCTIONS DE RENDU DYNAMIQUE
+      ----------------------------------------------------------------------- */
+      function applyLanguage(lang) {
+        currentLang = lang;
+        const dict = I18N[lang];
+        document.documentElement.lang = lang;
+        document.documentElement.dir = dict.dir;
+        document.title = dict.title;
+
+        // Boutons de langue actifs
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+
+        // Textes statiques data-i18n
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (dict.static[key] !== undefined) el.textContent = dict.static[key];
+        });
+
+        // Fil d'Ariane
+        document.getElementById('activeBreadcrumb').textContent = dict.breadcrumbs[activeSection] || dict.breadcrumbs.accueil;
+
+        // Re-rendu de tous les modules dynamiques
+        renderQuickSlots();
+        renderInterventions();
+        renderInterventionDetail();
+        renderFilters();
+        renderPublications();
+        renderLocations();
+        renderCalendar();
+        renderTimeSlots();
+        renderBookingFormFields();
+        renderEstimatorOptions();
+        updateEstimator();
+        if (lastSubmission) renderConfirmationSummary();
+        if (openModalId) openModal(openModalId);
+      }
+
+      /* 1. Créneaux rapides du Hero */
+      function renderQuickSlots() {
+        const dict = I18N[currentLang];
+        const container = document.getElementById('quickSlotsList');
+        container.innerHTML = dict.quickSlots.map(s => `
+          <button type="button" class="quick-slot-btn" data-day="${s.day}" data-time="${s.time}">
+            <div>
+              <strong style="display:block; font-size:0.84rem; color:var(--navy);">${s.label}</strong>
+              <span style="font-size:0.74rem; color:var(--muted);">${s.place}</span>
+            </div>
+            <span class="slot-time-badge">${s.time}</span>
+          </button>
+        `).join('');
+
+        container.querySelectorAll('.quick-slot-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedDay = Number(btn.dataset.day);
+            selectedTime = btn.dataset.time;
+            switchTab('rdv');
+            renderCalendar();
+            renderTimeSlots();
+            updateSmsPreview();
+            document.getElementById('rdv').scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+      }
+
+      /* 2. Explorateur d'interventions */
+      function renderInterventions() {
+        const list = I18N[currentLang].interventions;
+        const el = document.getElementById('interventionList');
+        el.innerHTML = list.map((item, idx) => `
+          <button type="button" class="int-btn ${idx === activeIntIdx ? 'active' : ''}" data-idx="${idx}">
+            <span class="int-btn-tag">${item.badge}</span>
+            <span class="int-btn-title">${item.title}</span>
+          </button>
+        `).join('');
+        el.querySelectorAll('.int-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeIntIdx = Number(btn.dataset.idx);
+            activeAnimStep = 0;
+            renderInterventions();
+            renderInterventionDetail();
+          });
+        });
+      }
+
+      function renderInterventionDetail() {
+        const dict = I18N[currentLang];
+        const item = dict.interventions[activeIntIdx];
+        document.getElementById('intBadge').textContent = item.badge;
+        document.getElementById('intDuration').textContent = `${dict.durationPrefix} ${item.duration}`;
+        document.getElementById('intTitle').textContent = item.title;
+        document.getElementById('intDesc').textContent = item.desc;
+        document.getElementById('svgVisual').innerHTML = INT_SVGS[activeIntIdx];
+        document.getElementById('toggleAnimBtn').textContent = animPlaying ? dict.pauseLabel : dict.playLabel;
+
+        document.getElementById('intStepsContainer').innerHTML = item.steps.map(s => `
+          <div class="step-box">
+            <div class="step-phase">${s.phase}</div>
+            <div class="step-text">${s.text}</div>
+          </div>
+        `).join('');
+
+        const btnWrap = document.getElementById('animStepButtons');
+        btnWrap.innerHTML = item.animSteps.map((_, i) => `
+          <button type="button" class="anim-step-btn ${i === activeAnimStep ? 'active' : ''}" data-step="${i}">${dict.stepPrefix} ${i + 1}</button>
+        `).join('');
+        document.getElementById('animCaption').textContent = item.animSteps[activeAnimStep];
+
+        btnWrap.querySelectorAll('.anim-step-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            activeAnimStep = Number(b.dataset.step);
+            renderInterventionDetail();
+          });
+        });
+      }
+
+      document.getElementById('toggleAnimBtn').addEventListener('click', () => {
+        animPlaying = !animPlaying;
+        document.getElementById('svgStage').classList.toggle('paused', !animPlaying);
+        renderInterventionDetail();
+      });
+
+      /* 3. Publications & Cas de la semaine */
+      function renderFilters() {
+        const dict = I18N[currentLang];
+        const bar = document.getElementById('pubFilters');
+        bar.innerHTML = dict.filters.map(f => `
+          <button type="button" class="filter-btn ${f.id === activeFilter ? 'active' : ''}" data-filter="${f.id}">${f.label}</button>
+        `).join('');
+        bar.querySelectorAll('.filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeFilter = btn.dataset.filter;
+            renderFilters();
+            renderPublications();
+          });
+        });
+      }
+
+      function renderPublications() {
+        const dict = I18N[currentLang];
+        const fc = dict.featuredCase;
+        const featuredEl = document.getElementById('featuredCaseCard');
+        const showFeatured = (activeFilter === 'all' || activeFilter === 'cas');
+        featuredEl.classList.toggle('hidden', !showFeatured);
+
+        featuredEl.innerHTML = `
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+              <span style="padding:4px 10px; border-radius:999px; background:var(--navy); color:var(--gold-light); font-size:0.72rem; font-weight:700;">${fc.badge}</span>
+              <span style="font-size:0.74rem; color:var(--muted);">${fc.tag}</span>
+            </div>
+            <h3 class="font-serif" style="font-size:1.25rem; color:var(--navy); margin-bottom:10px;">${fc.title}</h3>
+            <p style="font-size:0.88rem; color:var(--ink);">${fc.summary}</p>
+          </div>
+          <div style="border-top:1px solid rgba(184,138,68,0.3); padding-top:12px; display:flex; flex-direction:column; gap:10px;">
+            <p style="font-size:0.74rem; color:var(--muted);">${fc.note}</p>
+            <button type="button" class="btn btn-primary open-modal-btn" data-id="featured" style="width:100%;">${fc.cta}</button>
+          </div>
+        `;
+
+        const filtered = activeFilter === 'all' ? dict.articles : dict.articles.filter(a => a.cat === activeFilter);
+        const grid = document.getElementById('articlesGrid');
+        grid.innerHTML = filtered.map(a => `
+          <article class="bento-card article-card">
+            <div>
+              <span style="display:inline-block; padding:3px 10px; border-radius:999px; background:var(--bg); color:var(--teal); font-size:0.72rem; font-weight:700; margin-bottom:8px;">${a.catLabel}</span>
+              <h3 class="font-serif" style="font-size:1rem; color:var(--navy); margin-bottom:6px;">${a.title}</h3>
+              <p style="font-size:0.82rem; color:var(--muted);">${a.summary}</p>
+            </div>
+            <button type="button" class="open-modal-btn" data-id="${a.id}" style="align-self:flex-start; font-size:0.8rem; font-weight:700; color:var(--teal);">${a.cta} →</button>
+          </article>
+        `).join('');
+
+        document.querySelectorAll('.open-modal-btn').forEach(btn => {
+          btn.addEventListener('click', () => openModal(btn.dataset.id));
+        });
+      }
+
+      /* Modale de lecture accessible */
+      const modal = document.getElementById('readingModal');
+      function openModal(id) {
+        openModalId = id;
+        const dict = I18N[currentLang];
+        const data = id === 'featured' ? dict.featuredCase : dict.articles.find(a => a.id === id);
+        if (!data) return;
+        document.getElementById('modalTag').textContent = id === 'featured' ? data.badge : data.catLabel;
+        document.getElementById('modalTitle').textContent = data.title;
+        document.getElementById('modalBody').innerHTML = data.content.map(p => `<p>${p}</p>`).join('');
+        modal.classList.add('open');
+      }
+      function closeModal() {
+        openModalId = null;
+        modal.classList.remove('open');
+      }
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      document.getElementById('closeModalFooterBtn').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openModalId) closeModal(); });
+
+      /* 4. Module RDV & Estimateur TND */
+      const tabRdvBtn = document.getElementById('tabRdvBtn');
+      const tabEstBtn = document.getElementById('tabEstBtn');
+      const panelRdv = document.getElementById('panelRdv');
+      const panelEst = document.getElementById('panelEst');
+
+      function switchTab(tab) {
+        const isRdv = tab === 'rdv';
+        tabRdvBtn.classList.toggle('active', isRdv);
+        tabEstBtn.classList.toggle('active', !isRdv);
+        panelRdv.classList.toggle('hidden', !isRdv);
+        panelEst.classList.toggle('hidden', isRdv);
+      }
+      tabRdvBtn.addEventListener('click', () => switchTab('rdv'));
+      tabEstBtn.addEventListener('click', () => switchTab('est'));
+
+      function renderLocations() {
+        const locs = I18N[currentLang].locations;
+        const wrap = document.getElementById('locationSelector');
+        wrap.innerHTML = ['cabinet', 'clinique'].map(key => `
+          <button type="button" class="loc-btn ${selectedLocKey === key ? 'active' : ''}" data-loc="${key}">
+            <strong style="display:block; font-size:0.86rem; color:var(--navy);">${locs[key].title}</strong>
+            <span style="font-size:0.75rem; color:var(--muted);">${locs[key].sub}</span>
+          </button>
+        `).join('');
+
+        document.getElementById('mapPin').setAttribute('transform', selectedLocKey === 'cabinet' ? 'translate(115, 40)' : 'translate(195, 68)');
+        document.getElementById('mapAccessTitle').textContent = locs[selectedLocKey].title;
+        document.getElementById('mapAccessDetail').textContent = locs[selectedLocKey].detail;
+
+        wrap.querySelectorAll('.loc-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedLocKey = btn.dataset.loc;
+            renderLocations();
+            updateSmsPreview();
+          });
+        });
+      }
+
+      function renderCalendar() {
+        const dict = I18N[currentLang];
+        document.getElementById('calWeekdays').innerHTML = dict.weekdays.map(w => `<span>${w}</span>`).join('');
+        let html = '';
+        for (let d = 14; d <= 27; d++) {
+          const avail = availableDays.includes(d);
+          html += `<button type="button" class="cal-day ${d === selectedDay ? 'active' : ''}" ${!avail ? 'disabled' : ''} data-day="${d}">${d}</button>`;
+        }
+        const grid = document.getElementById('calendarGrid');
+        grid.innerHTML = html;
+        document.getElementById('selectedDayLabel').textContent = `${selectedDay} ${dict.monthLabel}`;
+
+        grid.querySelectorAll('.cal-day:not([disabled])').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedDay = Number(btn.dataset.day);
+            selectedTime = slotsByDay[selectedDay][0];
+            renderCalendar();
+            renderTimeSlots();
+            updateSmsPreview();
+          });
+        });
+      }
+
+      function renderTimeSlots() {
+        const slots = slotsByDay[selectedDay] || ['09:30', '11:00', '15:00'];
+        const wrap = document.getElementById('timeSlotsGrid');
+        wrap.innerHTML = slots.map(t => `
+          <button type="button" class="slot-btn ${t === selectedTime ? 'active' : ''}" data-time="${t}">${t}</button>
+        `).join('');
+        wrap.querySelectorAll('.slot-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedTime = btn.dataset.time;
+            renderTimeSlots();
+            updateSmsPreview();
+          });
+        });
+      }
+
+      function renderBookingFormFields() {
+        const dict = I18N[currentLang];
+        document.getElementById('patientName').placeholder = dict.namePlaceholder;
+        const sel = document.getElementById('visitReason');
+        const prevIdx = sel.selectedIndex >= 0 ? sel.selectedIndex : 0;
+        sel.innerHTML = dict.reasons.map((r, i) => `<option value="${i}">${r}</option>`).join('');
+        sel.selectedIndex = prevIdx;
+        updateSmsPreview();
+      }
+
+      function updateSmsPreview() {
+        const dict = I18N[currentLang];
+        const locTitle = dict.locations[selectedLocKey].title;
+        document.getElementById('smsPreviewText').textContent = dict.smsTemplate(selectedDay, selectedTime, locTitle);
+      }
+
+      function renderConfirmationSummary() {
+        if (!lastSubmission) return;
+        const dict = I18N[currentLang];
+        const f = dict.confFields;
+        const locTitle = dict.locations[lastSubmission.locKey].title;
+        const reasonTxt = dict.reasons[lastSubmission.reasonIdx] || dict.reasons[0];
+        document.getElementById('confirmationSummary').innerHTML = `
+          <p><strong>${f.patient} :</strong> ${lastSubmission.name}</p>
+          <p><strong>${f.loc} :</strong> ${locTitle}</p>
+          <p><strong>${f.slot} :</strong> ${lastSubmission.day} ${dict.monthLabel} 2026 — ${lastSubmission.time}</p>
+          <p><strong>${f.reason} :</strong> ${reasonTxt}</p>
+          <p><strong>${f.sms} :</strong> <span dir="ltr">${lastSubmission.phone}</span></p>
+        `;
+      }
+
+      document.getElementById('bookingForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        lastSubmission = {
+          name: document.getElementById('patientName').value.trim(),
+          phone: document.getElementById('patientPhone').value.trim(),
+          reasonIdx: Number(document.getElementById('visitReason').value),
+          locKey: selectedLocKey,
+          day: selectedDay,
+          time: selectedTime
+        };
+        renderConfirmationSummary();
+        document.getElementById('rdvFormContainer').classList.add('hidden');
+        document.getElementById('rdvConfirmation').classList.remove('hidden');
+      });
+
+      document.getElementById('resetRdvBtn').addEventListener('click', () => {
+        lastSubmission = null;
+        document.getElementById('rdvConfirmation').classList.add('hidden');
+        document.getElementById('rdvFormContainer').classList.remove('hidden');
+      });
+
+      /* Estimateur indicatif TND */
+      function renderEstimatorOptions() {
+        const e = I18N[currentLang].est;
+        const fill = (id, items, val) => {
+          const el = document.getElementById(id);
+          el.innerHTML = items.map(i => `<option value="${i.id}">${i.label}</option>`).join('');
+          el.value = val;
+        };
+        fill('estActSelect', e.acts, estState.act);
+        fill('estApproachSelect', e.approaches, estState.approach);
+        fill('estStaySelect', e.stays, estState.stay);
+        fill('estCovSelect', e.covs, estState.cov);
+      }
+
+      function updateEstimator() {
+        const e = I18N[currentLang].est;
+        const act = e.acts.find(x => x.id === estState.act) || e.acts[0];
+        const app = e.approaches.find(x => x.id === estState.approach) || e.approaches[0];
+        const stay = e.stays.find(x => x.id === estState.stay) || e.stays[0];
+        const cov = e.covs.find(x => x.id === estState.cov) || e.covs[0];
+
+        const min = act.min + (act.id === 'consult' ? 0 : app.add + stay.add);
+        const max = act.max + (act.id === 'consult' ? 0 : app.add + stay.add);
+
+        document.getElementById('estSummaryLabel').textContent = `${act.label} · ${cov.label}`;
+        document.getElementById('estPriceValue').textContent = `${min.toLocaleString('fr-FR')} – ${max.toLocaleString('fr-FR')} TND`;
+        document.getElementById('estCovNote').textContent = cov.note;
+      }
+
+      ['estActSelect', 'estApproachSelect', 'estStaySelect', 'estCovSelect'].forEach((id, idx) => {
+        const keys = ['act', 'approach', 'stay', 'cov'];
+        document.getElementById(id).addEventListener('change', (ev) => {
+          estState[keys[idx]] = ev.target.value;
+          updateEstimator();
+        });
+      });
+
+      /* -----------------------------------------------------------------------
+         NAVIGATION MOBILE, SCROLLSPY & ACCESSIBILITÉ A-/A+
+      ----------------------------------------------------------------------- */
+      const sidebar = document.getElementById('sidebarRail');
+      const overlay = document.getElementById('mobileOverlay');
+      const toggleMobile = (show) => {
+        sidebar.classList.toggle('open', show);
+        overlay.classList.toggle('open', show);
+      };
+      document.getElementById('openSidebarBtn').addEventListener('click', () => toggleMobile(true));
+      document.getElementById('closeSidebarBtn').addEventListener('click', () => toggleMobile(false));
+      overlay.addEventListener('click', () => toggleMobile(false));
+
+      document.querySelectorAll('.nav-item').forEach(link => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth < 1024) toggleMobile(false);
+        });
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            activeSection = entry.target.id;
+            document.querySelectorAll('.nav-item').forEach(item => {
+              item.classList.toggle('active', item.dataset.section === activeSection);
+            });
+            document.getElementById('activeBreadcrumb').textContent = I18N[currentLang].breadcrumbs[activeSection] || '';
+          }
+        });
+      }, { rootMargin: '-25% 0px -60% 0px' });
+
+      ['accueil', 'interventions', 'publications', 'rdv', 'professeur', 'contact'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
+
+      /* Sélecteur de langue */
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+      });
+
+      /* Accessibilité A- / A+ */
+      let fontScale = 1;
+      const updateScale = (delta) => {
+        fontScale = Math.min(1.2, Math.max(0.9, +(fontScale + delta).toFixed(2)));
+        document.documentElement.style.setProperty('--font-scale', fontScale);
+        document.getElementById('fontScaleLabel').textContent = `${Math.round(fontScale * 100)}%`;
+      };
+      document.getElementById('fontIncBtn').addEventListener('click', () => updateScale(0.05));
+      document.getElementById('fontDecBtn').addEventListener('click', () => updateScale(-0.05));
+
+      /* Initialisation en Français */
+      applyLanguage('fr');
+    });
+  </script>
+</body>
+</html>

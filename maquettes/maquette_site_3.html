@@ -1,0 +1,1659 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2faf7">
+  <meta name="description" content="Le site du Professeur Slim Jarboui, spécialisé en chirurgie viscérale. Présentation, publications et informations de consultation.">
+  <title>Pr Slim Jarboui — Chirurgie viscérale</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #075b51;
+      --navy-deep: #073b36;
+      --gold: #13ad90;
+      --gold-light: #a4ead8;
+      --paper: #f2faf7;
+      --paper-deep: #e4f3ee;
+      --white: #fff;
+      --ink: #1b3231;
+      --muted: #607573;
+      --line: rgba(7, 91, 81, .14);
+      --serif: "Segoe UI", Arial, sans-serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+      --page-width: 1240px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 105px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    ::selection {
+      background: var(--gold-light);
+      color: var(--navy-deep);
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 20;
+      top: 12px;
+      left: 12px;
+      padding: 10px 15px;
+      transform: translateY(-160%);
+      background: var(--navy);
+      color: white;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .container {
+      width: min(var(--page-width), calc(100% - 64px));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid rgba(16, 47, 75, .08);
+      background: rgba(247, 245, 240, .94);
+      backdrop-filter: blur(16px);
+    }
+
+    .header-inner {
+      display: flex;
+      min-height: 94px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .brand {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+    }
+
+    .brand img {
+      width: 184px;
+      height: 94px;
+      object-fit: contain;
+    }
+
+    .primary-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 2.6vw, 36px);
+    }
+
+    .primary-nav a {
+      position: relative;
+      padding-block: 9px;
+      color: #40505e;
+      font-size: .79rem;
+      letter-spacing: .035em;
+      transition: color .2s ease;
+    }
+
+    .primary-nav a:not(.nav-cta)::after {
+      position: absolute;
+      right: 0;
+      bottom: 3px;
+      left: 0;
+      height: 1px;
+      transform: scaleX(0);
+      transform-origin: left;
+      background: var(--gold);
+      content: "";
+      transition: transform .24s ease;
+    }
+
+    .primary-nav a:hover,
+    .primary-nav a:focus-visible {
+      color: var(--navy);
+    }
+
+    .primary-nav a:not(.nav-cta):hover::after,
+    .primary-nav a:not(.nav-cta):focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .nav-cta,
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      padding: 0 21px;
+      border: 1px solid var(--navy);
+      background: var(--navy);
+      color: white !important;
+      font-size: .76rem !important;
+      font-weight: 600;
+      letter-spacing: .04em;
+      transition: border-color .2s ease, background .2s ease, transform .2s ease;
+    }
+
+    .nav-cta:hover,
+    .button:hover {
+      transform: translateY(-2px);
+      border-color: var(--navy-deep);
+      background: var(--navy-deep);
+    }
+
+    .nav-cta::after {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .menu-toggle svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(64px, 9vw, 118px) 0 clamp(70px, 9vw, 116px);
+      background:
+        radial-gradient(ellipse at 80% 47%, rgba(189, 150, 95, .12), transparent 34%),
+        var(--paper);
+    }
+
+    .hero::before,
+    .hero::after {
+      position: absolute;
+      z-index: 0;
+      width: 440px;
+      height: 440px;
+      border: 1px solid rgba(189, 150, 95, .19);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero::before {
+      top: -290px;
+      right: 9%;
+    }
+
+    .hero::after {
+      top: -252px;
+      right: 7%;
+      width: 365px;
+      height: 365px;
+      border-color: rgba(16, 47, 75, .1);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(360px, .94fr);
+      align-items: center;
+      gap: clamp(48px, 8vw, 120px);
+    }
+
+    .eyebrow,
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #876943;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before,
+    .section-label::before {
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+      content: "";
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    .hero h1 {
+      max-width: 680px;
+      margin: 22px 0 24px;
+      color: var(--navy);
+      font-family: var(--serif);
+      font-size: clamp(3rem, 6.1vw, 5.65rem);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: .99;
+    }
+
+    .hero h1 em {
+      color: #a77c48;
+      font-weight: 400;
+    }
+
+    .hero-copy {
+      max-width: 500px;
+      margin-bottom: 30px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.85;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--navy);
+      font-size: .82rem;
+      font-weight: 600;
+    }
+
+    .text-link svg,
+    .button svg {
+      width: 16px;
+      height: 16px;
+      transition: transform .2s ease;
+    }
+
+    .text-link:hover svg,
+    .button:hover svg {
+      transform: translateX(3px);
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 404px;
+      display: grid;
+      align-items: center;
+      justify-items: center;
+      padding: 38px;
+      background: var(--navy);
+    }
+
+    .hero-visual::before,
+    .hero-visual::after {
+      position: absolute;
+      border: 1px solid rgba(223, 199, 162, .42);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-visual::before {
+      inset: 14px;
+    }
+
+    .hero-visual::after {
+      inset: 24px;
+      border-color: rgba(255, 255, 255, .13);
+    }
+
+    .hero-logo {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 440px);
+      padding: 8px;
+      background: var(--white);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, .2);
+    }
+
+    .hero-logo img {
+      width: 100%;
+      aspect-ratio: 1.96;
+      object-fit: contain;
+    }
+
+    .visual-caption {
+      position: absolute;
+      right: 30px;
+      bottom: 26px;
+      left: 30px;
+      z-index: 1;
+      color: rgba(255, 255, 255, .75);
+      font-size: .62rem;
+      letter-spacing: .19em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .intro-strip {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .intro-strip-inner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .intro-point {
+      display: flex;
+      min-height: 105px;
+      align-items: center;
+      gap: 16px;
+      padding: 22px 30px;
+    }
+
+    .intro-point + .intro-point {
+      border-left: 1px solid var(--line);
+    }
+
+    .intro-number {
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      line-height: 1;
+    }
+
+    .intro-point span:last-child {
+      color: var(--navy);
+      font-size: .77rem;
+      font-weight: 600;
+      letter-spacing: .025em;
+    }
+
+    .section {
+      padding: clamp(78px, 10vw, 132px) 0;
+    }
+
+    .section-heading {
+      max-width: 760px;
+      margin-bottom: 48px;
+    }
+
+    .section-heading h2 {
+      margin: 17px 0 16px;
+      color: var(--navy);
+      font-family: var(--serif);
+      font-size: clamp(2.35rem, 4.7vw, 4.1rem);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: 1.08;
+    }
+
+    .section-heading p {
+      max-width: 610px;
+      margin-bottom: 0;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+
+    .profile-section {
+      background: var(--white);
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      align-items: center;
+      gap: clamp(48px, 8vw, 112px);
+    }
+
+    .profile-art {
+      position: relative;
+      min-height: 430px;
+      display: flex;
+      align-items: flex-end;
+      padding: 34px;
+      background:
+        linear-gradient(145deg, rgba(16, 47, 75, .94), rgba(11, 36, 57, .98));
+      color: white;
+    }
+
+    .profile-art::before {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 280px;
+      height: 280px;
+      transform: translate(-50%, -57%);
+      border: 1px solid rgba(223, 199, 162, .55);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .profile-art::after {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 228px;
+      height: 228px;
+      transform: translate(-50%, -57%);
+      border: 1px solid rgba(255, 255, 255, .19);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .monogram {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -64%);
+      color: rgba(223, 199, 162, .88);
+      font-family: var(--serif);
+      font-size: 7rem;
+      font-weight: 400;
+      letter-spacing: -.1em;
+    }
+
+    .profile-art-caption {
+      position: relative;
+      z-index: 1;
+      max-width: 255px;
+      color: rgba(255, 255, 255, .79);
+      font-family: var(--serif);
+      font-size: 1.22rem;
+      line-height: 1.4;
+    }
+
+    .profile-copy h2 {
+      margin: 17px 0 22px;
+      color: var(--navy);
+      font-family: var(--serif);
+      font-size: clamp(2.3rem, 4.4vw, 3.9rem);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: 1.08;
+    }
+
+    .profile-copy p {
+      color: var(--muted);
+      line-height: 1.9;
+    }
+
+    .profile-copy .text-link {
+      margin-top: 8px;
+    }
+
+    .expertise-section {
+      background: var(--paper);
+    }
+
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .expertise-card {
+      min-height: 244px;
+      padding: 32px 32px 35px;
+      transition: background .24s ease;
+    }
+
+    .expertise-card + .expertise-card {
+      border-left: 1px solid var(--line);
+    }
+
+    .expertise-card:hover {
+      background: rgba(255, 254, 250, .72);
+    }
+
+    .card-index {
+      display: inline-block;
+      margin-bottom: 38px;
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 1.5rem;
+    }
+
+    .expertise-card h3 {
+      margin-bottom: 10px;
+      color: var(--navy);
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 400;
+    }
+
+    .expertise-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.75;
+    }
+
+    .research-section {
+      background: var(--navy);
+      color: white;
+    }
+
+    .research-section .section-label {
+      color: var(--gold-light);
+    }
+
+    .research-section .section-heading h2 {
+      color: white;
+    }
+
+    .research-section .section-heading p {
+      color: rgba(255, 255, 255, .68);
+    }
+
+    .research-panel {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 30px;
+      padding: 34px 38px;
+      border: 1px solid rgba(255, 255, 255, .22);
+      background: rgba(255, 255, 255, .035);
+    }
+
+    .research-panel small {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--gold-light);
+      font-size: .66rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .research-panel p {
+      max-width: 600px;
+      margin-bottom: 0;
+      color: rgba(255, 255, 255, .78);
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      line-height: 1.45;
+    }
+
+    .research-panel .text-link {
+      color: white;
+      white-space: nowrap;
+    }
+
+    .publication-notice {
+      margin: 0 0 22px;
+      color: rgba(255, 255, 255, .7);
+      font-size: .79rem;
+      line-height: 1.7;
+    }
+
+    .publication-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .publication-card {
+      display: flex;
+      min-height: 270px;
+      flex-direction: column;
+      padding: 27px 25px 24px;
+      border: 1px solid rgba(255, 255, 255, .2);
+      background: rgba(255, 255, 255, .045);
+    }
+
+    .publication-tag {
+      align-self: flex-start;
+      margin-bottom: 22px;
+      padding: 5px 8px;
+      border: 1px solid rgba(223, 199, 162, .55);
+      color: var(--gold-light);
+      font-size: .59rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .publication-card h3 {
+      margin-bottom: 12px;
+      color: white;
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 400;
+      line-height: 1.25;
+    }
+
+    .publication-card p {
+      margin-bottom: 23px;
+      color: rgba(255, 255, 255, .69);
+      font-size: .86rem;
+      line-height: 1.75;
+    }
+
+    .publication-meta {
+      margin-top: auto;
+      padding-top: 15px;
+      border-top: 1px solid rgba(255, 255, 255, .15);
+      color: rgba(255, 255, 255, .54);
+      font-size: .67rem;
+      letter-spacing: .025em;
+    }
+
+    .case-section {
+      background: var(--paper);
+    }
+
+    .case-card {
+      display: grid;
+      grid-template-columns: .78fr 1.22fr;
+      min-height: 340px;
+      background: var(--white);
+      box-shadow: 0 18px 55px rgba(16, 47, 75, .07);
+    }
+
+    .case-art {
+      position: relative;
+      display: grid;
+      min-height: 300px;
+      place-items: center;
+      overflow: hidden;
+      background: #e7e2d8;
+    }
+
+    .case-art::before,
+    .case-art::after {
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      border: 1px solid rgba(16, 47, 75, .3);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .case-art::after {
+      width: 165px;
+      height: 165px;
+      border-color: rgba(189, 150, 95, .72);
+    }
+
+    .case-art span {
+      position: relative;
+      z-index: 1;
+      color: var(--navy);
+      font-family: var(--serif);
+      font-size: 3.8rem;
+    }
+
+    .case-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: clamp(32px, 5vw, 66px);
+    }
+
+    .case-copy h3 {
+      margin: 14px 0;
+      color: var(--navy);
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 400;
+      line-height: 1.14;
+    }
+
+    .case-copy p {
+      max-width: 480px;
+      margin-bottom: 23px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .case-note {
+      margin-top: 18px;
+      color: #78838b;
+      font-size: .74rem;
+    }
+
+    .appointment-section {
+      padding: 0 0 clamp(78px, 10vw, 132px);
+      background: var(--paper);
+    }
+
+    .appointment-panel {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      align-items: center;
+      gap: 40px;
+      overflow: hidden;
+      padding: clamp(40px, 7vw, 82px);
+      background: var(--navy-deep);
+      color: white;
+    }
+
+    .appointment-panel::after {
+      position: absolute;
+      top: -180px;
+      right: -92px;
+      width: 410px;
+      height: 410px;
+      border: 1px solid rgba(223, 199, 162, .3);
+      border-radius: 50%;
+      box-shadow: 0 0 0 36px rgba(255, 255, 255, .025), 0 0 0 72px rgba(255, 255, 255, .02);
+      content: "";
+      pointer-events: none;
+    }
+
+    .appointment-panel .section-label {
+      color: var(--gold-light);
+    }
+
+    .appointment-panel h2 {
+      max-width: 610px;
+      margin: 17px 0 15px;
+      color: white;
+      font-family: var(--serif);
+      font-size: clamp(2.35rem, 4.4vw, 3.8rem);
+      font-weight: 400;
+      letter-spacing: -.04em;
+      line-height: 1.08;
+    }
+
+    .appointment-panel p {
+      max-width: 510px;
+      margin-bottom: 0;
+      color: rgba(255, 255, 255, .7);
+    }
+
+    .appointment-aside {
+      position: relative;
+      z-index: 1;
+      justify-self: end;
+      max-width: 280px;
+      padding-left: 25px;
+      border-left: 1px solid rgba(223, 199, 162, .65);
+      color: rgba(255, 255, 255, .82);
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      line-height: 1.5;
+    }
+
+    .contact-section {
+      padding: clamp(72px, 9vw, 112px) 0;
+      background: var(--white);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 70px;
+    }
+
+    .contact-grid h2 {
+      margin: 16px 0;
+      color: var(--navy);
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 4.2vw, 3.6rem);
+      font-weight: 400;
+      letter-spacing: -.04em;
+      line-height: 1.1;
+    }
+
+    .contact-grid > div:first-child p {
+      max-width: 380px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .contact-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-content: center;
+      border-top: 1px solid var(--line);
+    }
+
+    .contact-item {
+      padding: 24px 20px 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-item:nth-child(even) {
+      padding-left: 24px;
+      border-left: 1px solid var(--line);
+    }
+
+    .contact-item span {
+      display: block;
+      margin-bottom: 7px;
+      color: #8c7657;
+      font-size: .66rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .contact-item p {
+      margin-bottom: 0;
+      color: var(--navy);
+      font-size: .92rem;
+    }
+
+    .site-footer {
+      padding: 28px 0;
+      background: var(--navy-deep);
+      color: rgba(255, 255, 255, .67);
+      font-size: .76rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-name {
+      color: white;
+      font-family: var(--serif);
+      font-size: 1rem;
+    }
+
+    .footer-note {
+      max-width: 600px;
+      margin: 0;
+      text-align: right;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 920px) {
+      .container {
+        width: min(var(--page-width), calc(100% - 48px));
+      }
+
+      .header-inner {
+        min-height: 82px;
+      }
+
+      .brand img {
+        width: 158px;
+        height: 82px;
+        object-fit: contain;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        flex: 0 0 auto;
+      }
+
+      .primary-nav {
+        position: absolute;
+        top: calc(100% + 1px);
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 24px 22px;
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+        box-shadow: 0 18px 28px rgba(16, 47, 75, .07);
+      }
+
+      .primary-nav.is-open {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .primary-nav a {
+        padding: 13px 4px;
+      }
+
+      .primary-nav .nav-cta {
+        margin-top: 9px;
+        padding-inline: 16px;
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.08fr) minmax(290px, .92fr);
+        gap: 42px;
+      }
+
+      .hero-visual {
+        min-height: 330px;
+        padding: 28px;
+      }
+
+      .profile-grid {
+        gap: 48px;
+      }
+
+      .profile-art {
+        min-height: 370px;
+      }
+
+      .contact-grid {
+        gap: 42px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      html {
+        scroll-padding-top: 82px;
+      }
+
+      .container {
+        width: calc(100% - 40px);
+      }
+
+      .header-inner {
+        min-height: 74px;
+      }
+
+      .brand img {
+        width: 139px;
+        height: 74px;
+        object-fit: contain;
+      }
+
+      .hero {
+        padding: 62px 0 60px;
+      }
+
+      .hero-grid,
+      .profile-grid,
+      .case-card,
+      .appointment-panel,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-grid {
+        gap: 43px;
+      }
+
+      .hero h1 {
+        font-size: clamp(3.2rem, 14vw, 5rem);
+      }
+
+      .hero-copy {
+        font-size: .94rem;
+      }
+
+      .hero-visual {
+        min-height: 280px;
+      }
+
+      .hero-logo {
+        width: min(100%, 370px);
+      }
+
+      .visual-caption {
+        bottom: 20px;
+        font-size: .55rem;
+      }
+
+      .intro-strip-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .intro-point {
+        min-height: 76px;
+        padding: 17px 8px;
+      }
+
+      .intro-point + .intro-point {
+        border-top: 1px solid var(--line);
+        border-left: 0;
+      }
+
+      .intro-number {
+        width: 27px;
+        font-size: 1.3rem;
+      }
+
+      .section {
+        padding: 76px 0;
+      }
+
+      .section-heading {
+        margin-bottom: 34px;
+      }
+
+      .profile-art {
+        min-height: 315px;
+      }
+
+      .expertise-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .publication-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .expertise-card {
+        min-height: auto;
+        padding: 25px 22px 29px;
+      }
+
+      .expertise-card + .expertise-card {
+        border-top: 1px solid var(--line);
+        border-left: 0;
+      }
+
+      .card-index {
+        margin-bottom: 20px;
+      }
+
+      .research-panel {
+        grid-template-columns: 1fr;
+        padding: 26px 24px;
+      }
+
+      .research-panel .text-link {
+        white-space: normal;
+      }
+
+      .case-art {
+        min-height: 220px;
+      }
+
+      .case-copy {
+        padding: 30px 24px;
+      }
+
+      .appointment-section {
+        padding-bottom: 76px;
+      }
+
+      .appointment-panel {
+        gap: 30px;
+        padding: 38px 26px;
+      }
+
+      .appointment-aside {
+        justify-self: start;
+        font-size: 1.05rem;
+      }
+
+      .contact-grid {
+        gap: 24px;
+      }
+
+      .contact-details {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-item,
+      .contact-item:nth-child(even) {
+        padding: 19px 0;
+        border-left: 0;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer-note {
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+
+    .site-header {
+      border-bottom-color: rgba(7, 91, 81, .1);
+      background: rgba(255, 255, 255, .92);
+      box-shadow: 0 8px 26px rgba(7, 59, 54, .045);
+    }
+
+    .brand img {
+      width: 94px;
+      height: 94px;
+      object-fit: contain;
+    }
+
+    .primary-nav a {
+      color: #48635f;
+      font-weight: 600;
+    }
+
+    .nav-cta,
+    .button {
+      border-radius: 999px;
+      box-shadow: 0 8px 18px rgba(7, 91, 81, .14);
+    }
+
+    .hero {
+      background:
+        radial-gradient(ellipse at 82% 48%, rgba(19, 173, 144, .12), transparent 38%),
+        linear-gradient(180deg, #f8fcfa 0%, var(--paper) 100%);
+    }
+
+    .hero::before,
+    .hero::after {
+      border-color: rgba(19, 173, 144, .16);
+    }
+
+    .hero-grid {
+      gap: clamp(42px, 7vw, 94px);
+    }
+
+    .eyebrow,
+    .section-label {
+      color: #0b806d;
+      letter-spacing: .14em;
+    }
+
+    .hero h1 {
+      font-family: var(--sans);
+      font-size: clamp(2.85rem, 5.4vw, 5rem);
+      font-weight: 700;
+      letter-spacing: -.065em;
+      line-height: 1.04;
+    }
+
+    .hero h1 em {
+      color: #10a98d;
+      font-style: normal;
+      font-weight: 650;
+    }
+
+    .hero-visual {
+      min-height: 480px;
+      border-radius: 34px;
+      background: linear-gradient(145deg, #d9f5eb, #bcebdc);
+      box-shadow: 0 28px 60px rgba(7, 91, 81, .12);
+    }
+
+    .hero-visual::before {
+      inset: 18px;
+      border: 1px solid rgba(7, 91, 81, .15);
+      border-radius: 25px;
+    }
+
+    .hero-visual::after {
+      display: none;
+    }
+
+    .hero-logo {
+      width: min(100%, 390px);
+      padding: 0;
+      overflow: hidden;
+      border: 8px solid rgba(255, 255, 255, .78);
+      border-radius: 28px;
+      background: white;
+      box-shadow: 0 20px 46px rgba(7, 59, 54, .16);
+    }
+
+    .hero-logo img {
+      aspect-ratio: 1;
+      object-fit: contain;
+    }
+
+    .visual-caption {
+      bottom: 23px;
+      color: #075b51;
+      font-weight: 700;
+      letter-spacing: .14em;
+    }
+
+    .intro-strip {
+      background: #fff;
+    }
+
+    .intro-number {
+      color: #10a98d;
+      font-family: var(--sans);
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .intro-point span:last-child {
+      color: #31514c;
+    }
+
+    .section-heading h2,
+    .profile-copy h2,
+    .case-copy h3,
+    .appointment-panel h2,
+    .contact-grid h2 {
+      font-family: var(--sans);
+      font-weight: 700;
+      letter-spacing: -.055em;
+    }
+
+    .profile-section,
+    .contact-section {
+      background: #fff;
+    }
+
+    .profile-art {
+      min-height: 450px;
+      overflow: hidden;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 50% 40%, rgba(33, 208, 169, .28), transparent 40%),
+        linear-gradient(145deg, #0b7766, #073b36);
+    }
+
+    .profile-art::before {
+      width: 300px;
+      height: 300px;
+      border-color: rgba(164, 234, 216, .5);
+    }
+
+    .profile-art::after {
+      width: 238px;
+      height: 238px;
+      border-color: rgba(255, 255, 255, .22);
+    }
+
+    .monogram {
+      color: #a4ead8;
+      font-family: var(--sans);
+      font-weight: 700;
+    }
+
+    .profile-art-caption {
+      font-family: var(--sans);
+      font-size: 1rem;
+    }
+
+    .expertise-card {
+      border-radius: 18px;
+      background: #fff;
+    }
+
+    .expertise-card + .expertise-card {
+      border-left: 0;
+    }
+
+    .expertise-grid {
+      gap: 16px;
+      border: 0;
+    }
+
+    .expertise-card:hover {
+      background: #f0faf6;
+      box-shadow: 0 14px 34px rgba(7, 91, 81, .08);
+      transform: translateY(-4px);
+    }
+
+    .card-index {
+      color: #0da98c;
+      font-family: var(--sans);
+      font-weight: 700;
+    }
+
+    .expertise-card h3,
+    .publication-card h3 {
+      font-family: var(--sans);
+      font-weight: 700;
+      letter-spacing: -.025em;
+    }
+
+    .research-section {
+      background:
+        radial-gradient(ellipse at 90% 10%, rgba(19, 173, 144, .2), transparent 35%),
+        #073b36;
+    }
+
+    .research-panel,
+    .publication-card {
+      border-radius: 18px;
+    }
+
+    .research-panel p {
+      font-family: var(--sans);
+      font-size: 1.16rem;
+    }
+
+    .case-card {
+      overflow: hidden;
+      border-radius: 26px;
+      box-shadow: 0 22px 55px rgba(7, 59, 54, .1);
+    }
+
+    .case-art {
+      background:
+        radial-gradient(circle, rgba(19, 173, 144, .16), transparent 62%),
+        #e5f5ef;
+    }
+
+    .case-art::before {
+      border-color: rgba(7, 91, 81, .24);
+    }
+
+    .case-art::after {
+      border-color: rgba(19, 173, 144, .62);
+    }
+
+    .appointment-panel {
+      overflow: hidden;
+      border-radius: 28px;
+      background:
+        radial-gradient(ellipse at 85% 50%, rgba(25, 190, 156, .26), transparent 36%),
+        linear-gradient(125deg, #075b51, #073b36);
+    }
+
+    .appointment-aside {
+      font-family: var(--sans);
+      font-weight: 600;
+    }
+
+    .contact-item span {
+      color: #0b806d;
+    }
+
+    .site-footer {
+      background: #073b36;
+    }
+
+    :focus-visible {
+      outline-color: #10a98d;
+    }
+
+    @media (max-width: 920px) {
+      .hero-visual {
+        min-height: 390px;
+      }
+
+      .brand img {
+        width: 86px;
+        height: 82px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .hero-visual {
+        min-height: 350px;
+        border-radius: 26px;
+      }
+
+      .hero-logo {
+        width: min(100%, 300px);
+        border-width: 6px;
+        border-radius: 22px;
+      }
+
+      .profile-art {
+        min-height: 330px;
+      }
+
+      .expertise-grid {
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#accueil" aria-label="Pr Slim Jarboui, accueil">
+        <img src="../assets/logo.png" alt="Dr Slim Jarboui — Professeur en chirurgie viscérale">
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+      <nav class="primary-nav" id="navigation" aria-label="Navigation principale">
+        <a href="#professeur">Le professeur</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#publications">Publications</a>
+        <a href="#cas">Cas de la semaine</a>
+        <a class="nav-cta" href="#rendez-vous">Prendre rendez-vous <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Professeur en chirurgie viscérale</span>
+          <h1 id="hero-title">La précision du geste.<br><em>La clarté du parcours.</em></h1>
+          <p class="hero-copy">Une approche de la chirurgie viscérale guidée par la rigueur scientifique, l’écoute et une information claire à chaque étape.</p>
+          <div class="hero-actions">
+            <a class="button" href="#rendez-vous">Prendre rendez-vous
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>
+            </a>
+            <a class="text-link" href="#professeur">Découvrir le professeur <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Identité visuelle du Professeur Slim Jarboui">
+          <div class="hero-logo">
+            <img src="../assets/logo.png" alt="Logo du Professeur Jarboui, chirurgie viscérale">
+          </div>
+          <div class="visual-caption">Exigence · Écoute · Transmission</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="intro-strip" aria-label="Les piliers de la pratique">
+      <div class="container intro-strip-inner">
+        <div class="intro-point"><span class="intro-number">01</span><span>Une expertise chirurgicale</span></div>
+        <div class="intro-point"><span class="intro-number">02</span><span>Une information accessible</span></div>
+        <div class="intro-point"><span class="intro-number">03</span><span>Un regard scientifique</span></div>
+      </div>
+    </div>
+
+    <section class="section profile-section" id="professeur" aria-labelledby="profile-title">
+      <div class="container profile-grid">
+        <div class="profile-art" aria-hidden="true">
+          <span class="monogram">SJ</span>
+          <p class="profile-art-caption">La connaissance au service d’une relation de confiance.</p>
+        </div>
+        <div class="profile-copy">
+          <span class="section-label">Le professeur</span>
+          <h2 id="profile-title">La médecine, avec précision et humanité.</h2>
+          <p>Professeur en chirurgie viscérale, Slim Jarboui place la qualité de l’information et la compréhension du parcours de soins au cœur de la relation avec chaque patient.</p>
+          <p>Cette présentation sera complétée par son parcours universitaire, ses fonctions et ses domaines d’activité, à partir des informations que vous validerez.</p>
+          <a class="text-link" href="#contact">En savoir plus sur le parcours <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section expertise-section" id="expertise" aria-labelledby="expertise-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-label">Chirurgie viscérale</span>
+          <h2 id="expertise-title">Comprendre chaque étape.</h2>
+          <p>Des repères clairs pour mieux comprendre la spécialité, les options de prise en charge et le déroulement d’un parcours de soins.</p>
+        </div>
+        <div class="expertise-grid">
+          <article class="expertise-card">
+            <span class="card-index">01</span>
+            <h3>La spécialité</h3>
+            <p>Une présentation accessible de la chirurgie viscérale et des organes concernés, à lire à son rythme.</p>
+          </article>
+          <article class="expertise-card">
+            <span class="card-index">02</span>
+            <h3>La prise en charge</h3>
+            <p>Des informations pour mieux comprendre les étapes d’une consultation et les questions à préparer.</p>
+          </article>
+          <article class="expertise-card">
+            <span class="card-index">03</span>
+            <h3>Les informations utiles</h3>
+            <p>Des contenus pédagogiques pour accompagner les échanges avec l’équipe soignante.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section research-section" id="publications" aria-labelledby="research-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-label">Recherche & publications</span>
+          <h2 id="research-title">Publications scientifiques.</h2>
+          <p>Un espace pour présenter les travaux scientifiques et les contributions universitaires du professeur.</p>
+        </div>
+        <p class="publication-notice"><strong>Exemples de maquette :</strong> les trois thèmes ci-dessous illustrent la présentation prévue. Ils ne correspondent pas à des articles vérifiés et ne sont pas attribués au Pr Slim Jarboui.</p>
+        <div class="publication-grid">
+          <article class="publication-card">
+            <span class="publication-tag">Exemple · chirurgie digestive</span>
+            <h3>Chirurgie mini-invasive des pathologies digestives</h3>
+            <p>Exemple de résumé : principes de sélection, préparation préopératoire et grandes étapes du parcours de soins.</p>
+            <span class="publication-meta">Auteur, revue et référence : à confirmer</span>
+          </article>
+          <article class="publication-card">
+            <span class="publication-tag">Exemple · paroi abdominale</span>
+            <h3>Hernies de la paroi abdominale : stratégies de prise en charge</h3>
+            <p>Exemple de synthèse : facteurs pris en compte dans le choix d’une approche et suivi après l’intervention.</p>
+            <span class="publication-meta">Auteur, revue et référence : à confirmer</span>
+          </article>
+          <article class="publication-card">
+            <span class="publication-tag">Exemple · parcours patient</span>
+            <h3>Le parcours périopératoire en chirurgie viscérale</h3>
+            <p>Exemple de résumé : information du patient, coordination des soins et accompagnement autour de l’intervention.</p>
+            <span class="publication-meta">Auteur, revue et référence : à confirmer</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section case-section" id="cas" aria-labelledby="case-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-label">Transmission & pédagogie</span>
+          <h2 id="case-title">Le cas de la semaine.</h2>
+          <p>Un format pédagogique pour éclairer le raisonnement clinique et partager des enseignements utiles.</p>
+        </div>
+        <article class="case-card">
+          <div class="case-art" aria-hidden="true"><span>SJ</span></div>
+          <div class="case-copy">
+            <span class="section-label">Un rendez-vous pédagogique</span>
+            <h3>Une situation clinique, un éclairage scientifique.</h3>
+            <p>Chaque cas sera présenté de façon anonymisée et à visée informative. Les contenus ne remplacent pas une consultation ni un avis médical personnalisé.</p>
+            <a class="text-link" href="#contact">Découvrir les prochains cas <span aria-hidden="true">→</span></a>
+            <span class="case-note">Publication après validation médicale et anonymisation.</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="appointment-section" id="rendez-vous" aria-labelledby="appointment-title">
+      <div class="container">
+        <div class="appointment-panel">
+          <div>
+            <span class="section-label">Consultation</span>
+            <h2 id="appointment-title">Un premier échange, en toute clarté.</h2>
+            <p>Le cabinet se situe au Centre Urbain Nord, à Tunis. L’adresse exacte et les modalités de rendez-vous seront précisées après confirmation.</p>
+          </div>
+          <div class="appointment-aside">Centre Urbain Nord<br>Tunis</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div>
+          <span class="section-label">Nous contacter</span>
+          <h2 id="contact-title">Restons en contact.</h2>
+          <p>Exemples de champs adaptés au cabinet. Les éléments marqués comme à confirmer sont des valeurs de maquette, pas des coordonnées réelles.</p>
+        </div>
+        <div class="contact-details">
+          <div class="contact-item"><span>Secrétariat</span><p>Nom : à renseigner</p></div>
+          <div class="contact-item"><span>Téléphone</span><p>+216 XX XXX XXX · exemple à remplacer</p></div>
+          <div class="contact-item"><span>Adresse</span><p>Centre Urbain Nord, Tunis · adresse exacte à confirmer</p></div>
+          <div class="contact-item"><span>Horaires</span><p>Du lundi au vendredi · horaires à confirmer</p></div>
+          <div class="contact-item"><span>Rendez-vous</span><p>Modalités de réservation à préciser</p></div>
+          <div class="contact-item"><span>E-mail</span><p>Adresse e-mail à renseigner</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-name">Pr Slim Jarboui</span>
+      <p class="footer-note">Les informations de ce site sont générales et ne remplacent pas un avis médical personnalisé.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector(".primary-nav");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Ouvrir le menu" : "Fermer le menu");
+      navigation.classList.toggle("is-open", !isOpen);
+    });
+
+    navigation.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Ouvrir le menu");
+        navigation.classList.remove("is-open");
+      }
+    });
+  </script>
+</body>
+</html>
